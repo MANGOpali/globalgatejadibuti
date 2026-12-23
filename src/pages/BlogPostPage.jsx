@@ -4,7 +4,7 @@ import { getPostBySlug } from '../data/blogPosts'
 import Layout from '../components/Layout'
 import PostCard from '../components/PostCard'
 import { ArrowRight, Crumbs, SectionHead, CtaSlim } from '../components/ui'
-import { waLink, aiInterviewUrl } from '../data/site'
+import { waLink, aiInterviewUrl, HOME_META } from '../data/site'
 import { sortedPosts } from '../data/posts'
 
 // content is either plain text or rich segments [{ t, b, i, href }] from Sanity
@@ -112,11 +112,11 @@ export default function BlogPostPage() {
       if (b) b.remove()
       setMeta('link[rel="canonical"]',           'href',    'https://www.globalgateconsultancyjadibuti.com.np/')
       setMeta('meta[property="og:url"]',         'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:title"]',       'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti | Exclusive UK University Partner')
-      setMeta('meta[property="og:description"]', 'content', "Nepal's exclusive authorized UK university consultancy in Jadibuti, Kathmandu.")
+      setMeta('meta[property="og:title"]',       'content', HOME_META.title)
+      setMeta('meta[property="og:description"]', 'content', HOME_META.description)
       setMeta('meta[property="og:image"]',       'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
-      setMeta('meta[name="twitter:title"]',      'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti')
-      setMeta('meta[name="twitter:description"]','content', "Nepal's exclusive UK university partner in Jadibuti.")
+      setMeta('meta[name="twitter:title"]',      'content', HOME_META.title)
+      setMeta('meta[name="twitter:description"]','content', HOME_META.description)
       setMeta('meta[name="twitter:image"]',      'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
     }
   }, [post])

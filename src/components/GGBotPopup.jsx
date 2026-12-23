@@ -1,10 +1,12 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import Robot from './Robot'
-import { ArrowUpRight } from './ui'
-import { aiInterviewUrl, waLink } from '../data/site'
+import { Accent, ArrowUpRight } from './ui'
+import { aiInterviewUrl, waLink, SETTINGS } from '../data/site'
 
-// Corner popup promoting the AI Pre-CAS interview simulator.
-// Appears once per visit after 20 s or half a page of scrolling; "Maybe later" shrinks it to a small robot button.
+// Corner popup promoting the AI Pre-CAS interview simulator. Text, on/off and delay: "GG-Bot popup" tab of the site settings.
+// Appears once per visit after the delay (20 s) or half a page of scrolling; "Maybe later" shrinks it to a small robot button.
+const BOT = SETTINGS.ggBot
+const DELAY = (Number(BOT.delaySeconds) > 0 ? Number(BOT.delaySeconds) : 20) * 1000
 const KEY = 'ggbot-state'
 const read = () => { try { return sessionStorage.getItem(KEY) } catch { return null } }
 const save = (v) => { try { sessionStorage.setItem(KEY, v) } catch { /* private mode */ } }
@@ -14,6 +16,11 @@ const noSubscribe = () => () => {}
 const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => false)
 
 export default function GGBotPopup() {
+  if (BOT.enabled === false) return null
+  return <GGBot />
+}
+
+function GGBot() {
   const hydrated = useHydrated()
   const [picked, setState] = useState(null)
   const state = picked ?? (hydrated && read() === 'min' ? 'min' : 'hidden')
@@ -27,7 +34,7 @@ export default function GGBotPopup() {
       setState('open')
       save('min')   // after the first showing, later pages start minimised
     }
-    const timer = setTimeout(show, 20000)
+    const timer = setTimeout(show, DELAY)
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight
       if (max > 0 && window.scrollY / max > 0.5) show()
@@ -50,25 +57,25 @@ export default function GGBotPopup() {
       {state === 'open' ? (
         <div className="ggbot-card" role="dialog" aria-modal="false" aria-labelledby="ggbot-title">
           <div className="ggbot-robot"><Robot width={132} /></div>
-          <div className="ggbot-hi" aria-hidden="true">Hi! I'm GG-Bot</div>
+          <div className="ggbot-hi" aria-hidden="true">{BOT.hi}</div>
           <button type="button" className="ggbot-close" aria-label="Close" onClick={() => setState('min')}>
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6 6 18" /></svg>
           </button>
-          <div className="ggbot-status"><i />AI INTERVIEW COACH · ONLINE</div>
-          <h3 id="ggbot-title">Psst… wanna prepare for your <span className="accent">Pre-CAS interview?</span></h3>
-          <p>I'll ask you real questions on camera and score every answer out of 100 — with tips to make it stronger.</p>
-          <div className="ggbot-tags"><span>19 questions</span><span>AI score /100</span><span>Speaking tips</span></div>
+          <div className="ggbot-status"><i />{BOT.status}</div>
+          <h3 id="ggbot-title"><Accent text={BOT.title} className="accent" /></h3>
+          {BOT.text && <p>{BOT.text}</p>}
+          {BOT.tags.length > 0 && <div className="ggbot-tags">{BOT.tags.map(t => <span key={t}>{t}</span>)}</div>}
           <a className="btn btn-red" href={aiInterviewUrl('robot-popup')} target="_blank" rel="noopener noreferrer" onClick={() => setState('min')}>
-            Yes, let's practise <ArrowUpRight />
+            {`${BOT.ctaLabel || "Yes, let's practise"} `}<ArrowUpRight />
           </a>
-          <button type="button" className="ggbot-later" onClick={() => setState('min')}>Maybe later</button>
+          <button type="button" className="ggbot-later" onClick={() => setState('min')}>{BOT.laterLabel || 'Maybe later'}</button>
           <div className="ggbot-foot">
-            For Global Gate students · <a href={waLink("Hi, I'd like a login for the AI Pre-CAS interview practice.")} target="_blank" rel="noopener noreferrer">get your login</a>
+            {BOT.footText && `${BOT.footText} · `}<a href={waLink(SETTINGS.aiLoginMessage)} target="_blank" rel="noopener noreferrer">{BOT.footLinkLabel || 'get your login'}</a>
           </div>
         </div>
       ) : (
         <div className="ggbot-launch">
-          <span aria-hidden="true">Pre-CAS practice?</span>
+          <span aria-hidden="true">{BOT.launcherLabel}</span>
           <button type="button" aria-label="Open Pre-CAS interview practice" onClick={() => setState('open')}>
             <Robot width={54} title="" />
           </button>

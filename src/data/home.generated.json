@@ -1,0 +1,265 @@
+{
+ "sections": [
+  {
+   "_type": "homeHero",
+   "enabled": true,
+   "kicker": "HONEST GUIDANCE.\nEXPERT VISA SUPPORT.\nREAL OFFER LETTERS.",
+   "primaryCtaLabel": "Book free counseling",
+   "secondaryCtaLabel": "Explore destinations",
+   "subtitle": "Nepal's most trusted study-abroad advisors, now in Jadibuti. Honest guidance, expert visa support and IELTS/PTE coaching in your neighbourhood.",
+   "title": "Your gate to *world-class* universities."
+  },
+  {
+   "_type": "homeAbout",
+   "ctaLabel": "Book a free session",
+   "enabled": true,
+   "features": [
+    {
+     "desc": "Powered by Global Gate's 10-year track record and 200+ university partnerships.",
+     "title": "Backed by a trusted name"
+    },
+    {
+     "desc": "No need to travel to Kalanki — face-to-face counseling in your own neighbourhood.",
+     "title": "Right here in Jadibuti"
+    },
+    {
+     "desc": "We recommend what's right for your profile — never what earns the highest commission.",
+     "title": "Genuinely honest advice"
+    },
+    {
+     "desc": "From shortlisting universities to boarding your flight — support at every stage.",
+     "title": "End-to-end support"
+    }
+   ],
+   "imageAlt": "Students planning their study-abroad applications together",
+   "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=900&h=1100&fit=crop&auto=format",
+   "label": "ABOUT OUR CONSULTANCY",
+   "lead": "We are the official Jadibuti branch of Global Gate Educational Consultancy — with over a decade of proven success. From choosing a university to visa approval and pre-departure, we're with you at every step.",
+   "title": "Your neighbourhood study-abroad expert."
+  },
+  {
+   "_type": "homeServices",
+   "aside": "Six services, one team — so nothing gets lost between your counselor, your test and your visa.",
+   "enabled": true,
+   "items": [
+    {
+     "cta": "Discover",
+     "desc": "One-on-one counseling to match your background, goals and budget with the right university and course.",
+     "href": "#contact",
+     "title": "Career & University Counseling"
+    },
+    {
+     "cta": "Apply",
+     "desc": "We handle your whole application — from choosing a program to your offer letter and enrollment.",
+     "href": "#contact",
+     "title": "University Admission Support"
+    },
+    {
+     "cta": "Enroll",
+     "desc": "In-house IELTS and PTE classes. Small batches, weekly mock tests, morning and evening schedules.",
+     "href": "/ielts-classes-jadibuti",
+     "title": "IELTS & PTE Preparation"
+    },
+    {
+     "cta": "Find funding",
+     "desc": "We find and apply for merit-based and government scholarships to cut your total cost.",
+     "href": "/scholarships",
+     "title": "Scholarship & Financial Aid"
+    },
+    {
+     "cta": "Start visa",
+     "desc": "Every step of the visa process, guided by a team with a 98% approval track record.",
+     "href": "/uk-student-visa-process",
+     "title": "Visa Application Assistance"
+    },
+    {
+     "cta": "Prepare",
+     "desc": "Accommodation, banking, transport, culture — plus alumni contacts in your new city.",
+     "href": "#contact",
+     "title": "Pre-Departure Orientation"
+    }
+   ],
+   "label": "OUR SERVICES",
+   "title": "From first question to first lecture."
+  },
+  {
+   "_type": "homeAiInterview",
+   "enabled": true,
+   "features": [
+    {
+     "desc": "Questions read aloud, answered on camera, just like the real one.",
+     "title": "19-question mock interview"
+    },
+    {
+     "desc": "Every answer scored, with clear notes on exactly what to fix.",
+     "title": "AI score out of 100"
+    },
+    {
+     "desc": "Pace and filler-word feedback so you sound calm and confident.",
+     "title": "Speaking coach"
+    },
+    {
+     "desc": "Drill finances, your course or career plans with answer structures.",
+     "title": "Practise one topic"
+    }
+   ],
+   "label": "GGEC · PRE-CAS INTERVIEW SIMULATOR",
+   "lead": "Our own AI interview coach for UK-bound students. Answer real Pre-CAS questions out loud, on camera, and get an instant score with exactly what to improve.",
+   "note": "Logins are created by our counsellors for Global Gate students. The camera is preview only and audio is never saved.",
+   "pill": "NEW · AI",
+   "primaryCtaLabel": "Start practising",
+   "secondaryCtaLabel": "Get your login on WhatsApp",
+   "title": "Rehearse your Pre-CAS interview until the real one feels like the second time."
+  },
+  {
+   "_type": "homeDestinations",
+   "aside": "Nepal's exclusive authorized UK university partner — with expert routes to Australia, Canada, New Zealand, the USA, Japan and South Korea.",
+   "enabled": true,
+   "label": "OUR DESTINATIONS",
+   "title": "Seven countries. One honest plan."
+  },
+  {
+   "_type": "homeGoogleReviews",
+   "allReviewsLabel": "See all reviews on Google",
+   "enabled": true,
+   "label": "GOOGLE REVIEWS",
+   "leaveReviewLabel": "Studied with us? Leave a review",
+   "title": "Started in Jadibuti. Studying abroad now."
+  },
+  {
+   "_type": "homeAwards",
+   "credentials": [
+    {
+     "big": "UK",
+     "desc": "Officially authorized by top UK universities — a direct partnership.",
+     "highlight": true,
+     "title": "Nepal's exclusive UK university partner"
+    },
+    {
+     "big": "98%",
+     "desc": "Across every destination we send students to.",
+     "highlight": false,
+     "title": "Visa approval rate"
+    },
+    {
+     "big": "5,000+",
+     "desc": "Nepali students now studying abroad — from Jadibuti to universities worldwide.",
+     "highlight": false,
+     "title": "Students placed"
+    },
+    {
+     "big": "10+",
+     "desc": "Trusted by Nepali families since 2014, backed by Global Gate's track record.",
+     "highlight": false,
+     "title": "Years of experience"
+    }
+   ],
+   "enabled": true,
+   "label": "WHY TRUST US",
+   "title": "Credentials you can check."
+  },
+  {
+   "_type": "homeFaq",
+   "enabled": true,
+   "faqs": [
+    {
+     "a": "Global Gate Jadibuti is Nepal's exclusive authorized UK university partner — meaning we have a direct, official relationship with top UK universities that other consultancies do not have. This gives our students priority processing, guaranteed application support, and direct access to UK university admission officers. Our UK visa approval rate stands at 98%, and we specialize in the UK Student Route visa process from our Jadibuti office in Kathmandu.",
+     "q": "Why is Global Gate Jadibuti the best UK consultancy in Nepal?"
+    },
+    {
+     "a": "Visa processing times vary by country. Australia and Canada typically take 4–8 weeks, the UK takes 3–4 weeks, and the USA can take 2–3 months. We submit your application as early as possible to avoid delays, and our 98% approval rate means you can count on us to get it right the first time.",
+     "q": "How long does the student visa process take?"
+    },
+    {
+     "a": "Yes — many universities offer merit-based and need-based scholarships for international students. We actively search for scholarship opportunities that match your academic profile, including government-funded programs in Denmark and Finland where tuition can be fully covered.",
+     "q": "Can I get a scholarship for studying abroad?"
+    },
+    {
+     "a": "Most Australian universities require a minimum IELTS band of 6.0–6.5 overall, with no band below 6.0. Canadian institutions typically require 6.0–6.5. Our in-house IELTS preparation classes are specifically designed to help you reach your target band.",
+     "q": "What IELTS score do I need for Australia or Canada?"
+    },
+    {
+     "a": "Absolutely. Our support does not end at the airport. We conduct a comprehensive pre-departure briefing covering accommodation, banking, transport, and cultural adaptation. We also connect you with our alumni network in your destination country so you always have someone to reach out to.",
+     "q": "Do you provide support after I arrive in my destination country?"
+    },
+    {
+     "a": "Yes, we frequently help students who have faced rejections. Our team carefully reviews your previous application, identifies what went wrong — whether it was documentation, SOP quality, or university selection — and builds a stronger new application. Many of our successful students came to us after being rejected elsewhere.",
+     "q": "I was rejected by another consultancy. Can you still help me?"
+    },
+    {
+     "a": "Yes, completely free and with no obligation. You can walk into our Jadibuti office any day from Sunday to Friday (8AM–6PM) for a face-to-face counseling session. We assess your profile and give you honest advice about the best options available to you.",
+     "q": "Is the initial counseling session really free?"
+    }
+   ],
+   "intro": "Still unsure? Message us on WhatsApp — we reply even after office hours.",
+   "label": "FAQ",
+   "title": "Questions students ask first."
+  },
+  {
+   "_type": "homeBlog",
+   "count": 3,
+   "enabled": true,
+   "label": "LATEST GUIDES",
+   "title": "Read before you apply."
+  },
+  {
+   "_type": "homeSessionCta",
+   "cardLabel": "IN YOUR FREE SESSION",
+   "ctaLabel": "Book free counseling",
+   "duration": "30–45 MIN",
+   "enabled": true,
+   "label": "LET'S PLAN YOUR FUTURE",
+   "note": "Free · no obligation",
+   "steps": [
+    {
+     "text": "Your grades, budget and career goals.",
+     "title": "Profile check"
+    },
+    {
+     "text": "Honest options that fit your profile.",
+     "title": "Country & university shortlist"
+    },
+    {
+     "text": "English test, documents and your timeline.",
+     "title": "A clear plan to take home"
+    }
+   ],
+   "text": "Bring your marksheets. We compare countries against your grades and budget — no pressure, no upselling.",
+   "title": "Turn one free session into your offer letter.",
+   "walkInText": "Walk in Sunday–Friday, 8 AM – 6 PM, or",
+   "whatsappLabel": "book on WhatsApp"
+  },
+  {
+   "_type": "homeContact",
+   "enabled": true,
+   "formNote": "We reply within 24 hours. No spam, ever.",
+   "label": "CONTACT",
+   "submitLabel": "Send message",
+   "successText": "Our team will reach out within 24 hours.",
+   "successTitle": "Message received!",
+   "title": "Visit us in Jadibuti, or send a message."
+  }
+ ],
+ "reviews": [
+  {
+   "name": "Sushant Karki",
+   "tag": "UK VISA · 19 DAYS",
+   "text": "Got my UK student visa approved in just 19 days. The team at Global Gate Jadibuti guided me through every document — from CAS to financial proof. Highly recommend to anyone planning to study in the UK."
+  },
+  {
+   "name": "Priya Shrestha",
+   "tag": "AUSTRALIA",
+   "text": "I had been rejected by another consultancy before coming here. Global Gate identified exactly what went wrong with my previous application and fixed it. My Australia visa was approved within 5 weeks."
+  },
+  {
+   "name": "Rohan Thapa",
+   "tag": "MANCHESTER, UK",
+   "text": "Free counseling session was genuinely helpful — no pressure, no upselling. They were honest about my options. Now I am at University of Manchester. The IELTS coaching here also made a big difference."
+  },
+  {
+   "name": "Anisha Maharjan",
+   "tag": "CANADA",
+   "text": "Best consultancy in Jadibuti without a doubt. Very easy to reach — just 2 minutes from the bus park. Staff are knowledgeable and always available to answer questions even after office hours on WhatsApp."
+  }
+ ]
+}

@@ -1,44 +1,14 @@
 import { FaqList } from './ui'
 
-const faqs = [
-  {
-    q: 'Why is Global Gate Jadibuti the best UK consultancy in Nepal?',
-    a: "Global Gate Jadibuti is Nepal's exclusive authorized UK university partner — meaning we have a direct, official relationship with top UK universities that other consultancies do not have. This gives our students priority processing, guaranteed application support, and direct access to UK university admission officers. Our UK visa approval rate stands at 98%, and we specialize in the UK Student Route visa process from our Jadibuti office in Kathmandu.",
-  },
-  {
-    q: 'How long does the student visa process take?',
-    a: 'Visa processing times vary by country. Australia and Canada typically take 4–8 weeks, the UK takes 3–4 weeks, and the USA can take 2–3 months. We submit your application as early as possible to avoid delays, and our 98% approval rate means you can count on us to get it right the first time.',
-  },
-  {
-    q: 'Can I get a scholarship for studying abroad?',
-    a: 'Yes — many universities offer merit-based and need-based scholarships for international students. We actively search for scholarship opportunities that match your academic profile, including government-funded programs in Denmark and Finland where tuition can be fully covered.',
-  },
-  {
-    q: 'What IELTS score do I need for Australia or Canada?',
-    a: 'Most Australian universities require a minimum IELTS band of 6.0–6.5 overall, with no band below 6.0. Canadian institutions typically require 6.0–6.5. Our in-house IELTS preparation classes are specifically designed to help you reach your target band.',
-  },
-  {
-    q: 'Do you provide support after I arrive in my destination country?',
-    a: 'Absolutely. Our support does not end at the airport. We conduct a comprehensive pre-departure briefing covering accommodation, banking, transport, and cultural adaptation. We also connect you with our alumni network in your destination country so you always have someone to reach out to.',
-  },
-  {
-    q: 'I was rejected by another consultancy. Can you still help me?',
-    a: 'Yes, we frequently help students who have faced rejections. Our team carefully reviews your previous application, identifies what went wrong — whether it was documentation, SOP quality, or university selection — and builds a stronger new application. Many of our successful students came to us after being rejected elsewhere.',
-  },
-  {
-    q: 'Is the initial counseling session really free?',
-    a: 'Yes, completely free and with no obligation. You can walk into our Jadibuti office any day from Sunday to Friday (8AM–6PM) for a face-to-face counseling session. We assess your profile and give you honest advice about the best options available to you.',
-  },
-]
-
-export default function FAQ() {
+// text from the home page's "FAQ" section in Sanity (index.html's FAQ structured data is built from the same list)
+export default function FAQ({ label, title, intro, faqs = [] }) {
   return (
     <section className="section" id="faq">
       <div className="wrap section-rule faq-layout">
         <div className="faq-intro">
-          <span className="mono">FAQ</span>
-          <h2 className="h3">Questions students ask first.</h2>
-          <p className="serif muted">Still unsure? Message us on WhatsApp — we reply even after office hours.</p>
+          {label && <span className="mono">{label}</span>}
+          <h2 className="h3">{title}</h2>
+          {intro && <p className="serif muted">{intro}</p>}
         </div>
         <FaqList faqs={faqs} />
       </div>

@@ -3,6 +3,11 @@ import { videos, longVideos, shorts } from '../data/videos'
 import ShortsRow from '../components/ShortsRow'
 import Layout from '../components/Layout'
 import { ArrowRight, Crumbs, CtaSlim } from '../components/ui'
+import { SETTINGS, SOCIALS } from '../data/site'
+
+// headings and search-result text: "Blog & Videos pages" tab of the site settings in Sanity
+const PAGE = SETTINGS.videosPage
+const YOUTUBE = SOCIALS.find(s => s.label === 'YouTube')?.href
 
 // group video categories into a few filter buttons
 const VIDEO_TOPICS = {
@@ -37,8 +42,8 @@ function VideoFrame({ video, activeId, setActiveId }) {
 export default function VideosPage() {
   const [activeId, setActiveId] = useState(null)
   useEffect(() => {
-    const title = 'Study Abroad Videos for Nepali Students | Global Gate Jadibuti'
-    const description = 'Short tips and full videos on UK, Australia, Japan and Korea student visas, Pre-CAS interviews and IELTS — from Global Gate Jadibuti, Kathmandu.'
+    const title = PAGE.metaTitle
+    const description = PAGE.metaDescription
     const url = 'https://www.globalgateconsultancyjadibuti.com.np/videos'
 
     document.title = title
@@ -114,10 +119,11 @@ export default function VideosPage() {
         <Crumbs items={[{ label: 'Home', to: '/' }, { label: 'Videos' }]} />
         <div className="sec-head">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 780 }}>
-            <span className="mono">GLOBAL GATE ON YOUTUBE</span>
-            <h1 className="h1">Watch before you apply.</h1>
+            {PAGE.label && <span className="mono">{PAGE.label}</span>}
+            <h1 className="h1">{PAGE.heading}</h1>
+            {PAGE.intro && <p>{PAGE.intro}</p>}
           </div>
-          <a href="https://www.youtube.com/@GlobalGateEduJadibuti" target="_blank" rel="noopener noreferrer" className="btn btn-red">Subscribe on YouTube ↗</a>
+          {YOUTUBE && <a href={YOUTUBE} target="_blank" rel="noopener noreferrer" className="btn btn-red">Subscribe on YouTube ↗</a>}
         </div>
 
         {first && (
@@ -134,7 +140,7 @@ export default function VideosPage() {
 
       {shorts.length > 0 && (
         <section className="wrap" style={{ paddingTop: 48 }}>
-          <ShortsRow items={shorts} />
+          <ShortsRow items={shorts} title={PAGE.shortsTitle || undefined} />
         </section>
       )}
 
@@ -143,7 +149,7 @@ export default function VideosPage() {
           <div className="sec-head" style={{ marginTop: 32, marginBottom: 0 }}>
             <div>
               <span className="mono">FULL VIDEOS · {more.length + 1}</span>
-              <h2 className="h3">Guides, interview series and visa updates.</h2>
+              <h2 className="h3">{PAGE.fullVideosTitle}</h2>
             </div>
           </div>
         )}

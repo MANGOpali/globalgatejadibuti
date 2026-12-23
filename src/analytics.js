@@ -9,6 +9,7 @@ const RULES = [
   [/^mailto:/i, 'email_click'],
   [/wa\.me|whatsapp\.com/i, 'whatsapp_click'],
   [/ggecaiinterview\.com/i, 'ai_interview_click'],
+  [/maps\.google\.com\/\?cid|g\.page\/r\/|writereview/i, 'review_click'],
   [/google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/i, 'directions_click'],
 ]
 

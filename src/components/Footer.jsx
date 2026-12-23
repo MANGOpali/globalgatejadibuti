@@ -1,6 +1,10 @@
 import { Link } from 'react-router-dom'
 import logo from '../logo/logo without bg.png'
-import { DESTINATIONS, SOCIALS, PHONE, PHONE_DISPLAY, WHATSAPP_DISPLAY, EMAIL, ADDRESS, HOURS, waLink, aiInterviewUrl } from '../data/site'
+import { DESTINATIONS, SOCIALS, PHONE, PHONE_DISPLAY, WHATSAPP_DISPLAY, EMAIL, ADDRESS, HOURS, SETTINGS, waLink } from '../data/site'
+import { Accent, NavItem } from './ui'
+
+// headline, buttons, link columns and copyright: "Footer" tab of the site settings in Sanity
+const F = SETTINGS.footer
 
 const icons = {
   Facebook: <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" fill="currentColor" />,
@@ -14,10 +18,10 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="foot">
         <div className="foot-top">
-          <h2>From Jadibuti to <span>the world.</span></h2>
+          <h2><Accent text={F.headline} /></h2>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-            <a href="/#contact" className="btn btn-red">Book free counseling</a>
-            <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">WhatsApp us</a>
+            {F.ctaLabel && <a href="/#contact" className="btn btn-red">{F.ctaLabel}</a>}
+            {F.whatsappLabel && <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">{F.whatsappLabel}</a>}
           </div>
         </div>
 
@@ -33,7 +37,7 @@ export default function Footer() {
             <div className="foot-social">
               {SOCIALS.map(s => (
                 <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.label}>
-                  <svg aria-hidden="true" viewBox="0 0 24 24">{icons[s.label]}</svg>
+                  <svg aria-hidden="true" viewBox="0 0 24 24">{icons[s.label] || icons.Facebook}</svg>
                 </a>
               ))}
             </div>
@@ -48,28 +52,17 @@ export default function Footer() {
 
           <div className="foot-col">
             <span className="mono">SERVICES</span>
-            <Link to="/ielts-classes-jadibuti">IELTS preparation</Link>
-            <Link to="/pte-classes-jadibuti">PTE preparation</Link>
-            <a href={aiInterviewUrl('footer')} target="_blank" rel="noopener noreferrer">AI Pre-CAS interview ↗</a>
-            <Link to="/uk-student-visa-process">UK student visa</Link>
-            <Link to="/australia-student-visa-process">Australia student visa</Link>
-            <Link to="/scholarships">Scholarships</Link>
+            {F.servicesLinks.map(l => <NavItem key={l.label + l.href} link={l} placement="footer" />)}
           </div>
 
           <div className="foot-col">
             <span className="mono">EXPLORE</span>
-            <Link to="/blog">Blog</Link>
-            <Link to="/videos">Videos</Link>
-            <a href="/#faq">FAQ</a>
-            <Link to="/study-abroad-consultancy-jadibuti">Consultancy in Jadibuti</Link>
-            <Link to="/study-abroad-consultancy-koteshwor">Koteshwor students</Link>
-            <Link to="/study-abroad-consultancy-baneshwor">Baneshwor students</Link>
-            <Link to="/study-abroad-consultancy-pepsicola">Pepsicola students</Link>
+            {F.exploreLinks.map(l => <NavItem key={l.label + l.href} link={l} placement="footer" />)}
           </div>
         </div>
 
         <div className="foot-bottom">
-          <span>© {new Date().getFullYear()} GLOBAL GATE EDUCATIONAL CONSULTANCY PVT. LTD. — JADIBUTI BRANCH</span>
+          <span>© {new Date().getFullYear()} {F.copyright}</span>
           <a href="#top">BACK TO TOP ↑</a>
         </div>
       </div>

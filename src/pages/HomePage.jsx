@@ -12,6 +12,22 @@ import FAQ from '../components/FAQ'
 import Blog from '../components/Blog'
 import SessionCta from '../components/SessionCta'
 import Contact from '../components/Contact'
+import { homeSections } from '../data/home'
+
+// Sanity section type → component. The order and on/off switches come from the "Home page" document.
+const SECTIONS = {
+  homeHero: Hero,
+  homeAbout: About,
+  homeServices: Services,
+  homeAiInterview: AIInterview,
+  homeDestinations: Destinations,
+  homeGoogleReviews: GoogleReviews,
+  homeAwards: Awards,
+  homeFaq: FAQ,
+  homeBlog: Blog,
+  homeSessionCta: SessionCta,
+  homeContact: Contact,
+}
 
 export default function HomePage() {
   const { hash } = useLocation()
@@ -25,17 +41,10 @@ export default function HomePage() {
 
   return (
     <Layout>
-      <Hero />
-      <About />
-      <Services />
-      <AIInterview />
-      <Destinations />
-      <GoogleReviews />
-      <Awards />
-      <FAQ />
-      <Blog />
-      <SessionCta />
-      <Contact />
+      {homeSections.map(({ _type, ...section }) => {
+        const Section = SECTIONS[_type]
+        return Section ? <Section key={_type} {...section} /> : null
+      })}
     </Layout>
   )
 }

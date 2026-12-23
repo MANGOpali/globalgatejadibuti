@@ -1,22 +1,21 @@
 import { useState, useEffect } from 'react'
 import { useLocation, Link } from 'react-router-dom'
 import logo from '../logo/logo without bg.png'
-import { aiInterviewUrl, waLink } from '../data/site'
-import { ArrowUpRight } from './ui'
+import { SETTINGS, waLink } from '../data/site'
+import { ArrowUpRight, NavItem } from './ui'
 
-const sections = [
-  { label: 'About', hash: '#about' },
-  { label: 'Services', hash: '#services' },
-  { label: 'Destinations', hash: '#destinations' },
-  { label: 'Reviews', hash: '#reviews' },
-]
+// menu links and the dark button: "Header menu" tab of the site settings in Sanity
+const LINKS = SETTINGS.navLinks
+const CTA = SETTINGS.navCta?.label ? SETTINGS.navCta : { label: 'Book free counseling', href: '#contact' }
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const onHome = pathname === '/'
-  const hashHref = (hash) => (onHome ? hash : `/${hash}`)
+  const hashHref = (hash) => (onHome || !hash.startsWith('#') ? hash : `/${hash}`)
+  const links = LINKS.map(l => ({ ...l, href: hashHref(l.href) }))
+  const isActive = (href) => href.startsWith('/') && href !== '/' && !href.includes('#') && pathname.startsWith(href)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10)
@@ -26,11 +25,6 @@ export default function Navbar() {
   }, [])
 
   const close = () => setOpen(false)
-  const aiLink = (
-    <a href={aiInterviewUrl('navbar')} target="_blank" rel="noopener noreferrer" onClick={close}>
-      AI Interview <span className="badge-new">NEW</span>
-    </a>
-  )
 
   return (
     <div className="topnav-wrap" id="top">
@@ -41,15 +35,16 @@ export default function Navbar() {
 
         <nav aria-label="Main">
           <ul className="navlinks">
-            {sections.map(s => <li key={s.hash}><a href={hashHref(s.hash)}>{s.label}</a></li>)}
-            <li><Link to="/blog" className={pathname.startsWith('/blog') ? 'active' : ''}>Blog</Link></li>
-            <li><Link to="/videos" className={pathname.startsWith('/videos') ? 'active' : ''}>Videos</Link></li>
-            <li>{aiLink}</li>
+            {links.map(l => (
+              <li key={l.label + l.href}>
+                <NavItem link={l} placement="navbar" className={isActive(l.href) ? 'active' : ''} onClick={l.newTab ? close : undefined} />
+              </li>
+            ))}
           </ul>
         </nav>
 
         <div className="nav-actions">
-          <a href={hashHref('#contact')} className="btn btn-dark btn-sm nav-cta">Book free counseling <ArrowUpRight /></a>
+          <a href={hashHref(CTA.href)} className="btn btn-dark btn-sm nav-cta">{`${CTA.label} `}<ArrowUpRight /></a>
           <a href={waLink()} target="_blank" rel="noopener noreferrer" className="icon-btn" aria-label="Chat on WhatsApp">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.7-5.2A8.5 8.5 0 1 1 21 11.5z" /></svg>
           </a>
@@ -62,11 +57,8 @@ export default function Navbar() {
       </header>
 
       <nav id="mobile-menu" aria-label="Mobile" className={`mobile-menu${open ? ' open' : ''}`}>
-        {sections.map(s => <a key={s.hash} href={hashHref(s.hash)} onClick={close}>{s.label}</a>)}
-        <Link to="/blog" onClick={close}>Blog</Link>
-        <Link to="/videos" onClick={close}>Videos</Link>
-        {aiLink}
-        <a href={hashHref('#contact')} className="btn btn-red" onClick={close}>Book free counseling</a>
+        {links.map(l => <NavItem key={l.label + l.href} link={l} placement="navbar" onClick={close} />)}
+        <a href={hashHref(CTA.href)} className="btn btn-red" onClick={close}>{CTA.label}</a>
       </nav>
     </div>
   )

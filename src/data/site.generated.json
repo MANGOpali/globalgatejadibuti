@@ -1,0 +1,234 @@
+{
+ "address": "Jadibuti, Kathmandu — near Jadibuti Bus Park",
+ "aiInterviewUrl": "https://www.ggecaiinterview.com/",
+ "aiLoginMessage": "Hi, I'd like a login for the AI Pre-CAS interview practice.",
+ "blogPage": {
+  "heading": "Guides for studying abroad from Nepal.",
+  "intro": "Visas, costs, universities and test prep — written by the counsellors who handle these applications every day.",
+  "label": "THE GLOBAL GATE BLOG",
+  "metaDescription": "Visa guides, costs, scholarships, IELTS/PTE tips and university advice for Nepali students heading to the UK, Australia, Canada, Japan, Korea and more.",
+  "metaTitle": "Study Abroad Blog — Visa Guides & Tips for Nepali Students | Global Gate"
+ },
+ "contactForm": {
+  "destinations": [
+   "United Kingdom",
+   "Australia",
+   "Canada",
+   "New Zealand",
+   "USA",
+   "Japan",
+   "South Korea",
+   "Not decided yet"
+  ],
+  "services": [
+   "University Admission",
+   "Visa Assistance",
+   "IELTS / PTE Preparation",
+   "AI Pre-CAS Interview Practice",
+   "Scholarship Guidance",
+   "Career Counseling",
+   "Pre-Departure Support"
+  ]
+ },
+ "email": "globalgateedu.jadibuti@gmail.com",
+ "footer": {
+  "copyright": "GLOBAL GATE EDUCATIONAL CONSULTANCY PVT. LTD. — JADIBUTI BRANCH",
+  "ctaLabel": "Book free counseling",
+  "exploreLinks": [
+   {
+    "href": "/study-abroad-intakes-2027",
+    "label": "Intakes 2027",
+    "newTab": false
+   },
+   {
+    "href": "/blog",
+    "label": "Blog",
+    "newTab": false
+   },
+   {
+    "href": "/videos",
+    "label": "Videos",
+    "newTab": false
+   },
+   {
+    "href": "/#faq",
+    "label": "FAQ",
+    "newTab": false
+   },
+   {
+    "href": "/study-abroad-consultancy-jadibuti",
+    "label": "Consultancy in Jadibuti",
+    "newTab": false
+   },
+   {
+    "href": "/study-abroad-consultancy-koteshwor",
+    "label": "Koteshwor students",
+    "newTab": false
+   },
+   {
+    "href": "/study-abroad-consultancy-baneshwor",
+    "label": "Baneshwor students",
+    "newTab": false
+   },
+   {
+    "href": "/study-abroad-consultancy-pepsicola",
+    "label": "Pepsicola students",
+    "newTab": false
+   }
+  ],
+  "headline": "From Jadibuti to *the world.*",
+  "servicesLinks": [
+   {
+    "href": "/ielts-classes-jadibuti",
+    "label": "IELTS preparation",
+    "newTab": false
+   },
+   {
+    "href": "/pte-classes-jadibuti",
+    "label": "PTE preparation",
+    "newTab": false
+   },
+   {
+    "href": "https://www.ggecaiinterview.com/",
+    "label": "AI Pre-CAS interview ↗",
+    "newTab": true
+   },
+   {
+    "href": "/uk-student-visa-process",
+    "label": "UK student visa",
+    "newTab": false
+   },
+   {
+    "href": "/australia-student-visa-process",
+    "label": "Australia student visa",
+    "newTab": false
+   },
+   {
+    "href": "/scholarships",
+    "label": "Scholarships",
+    "newTab": false
+   }
+  ],
+  "whatsappLabel": "WhatsApp us"
+ },
+ "ggBot": {
+  "ctaLabel": "Yes, let's practise",
+  "delaySeconds": 20,
+  "enabled": true,
+  "footLinkLabel": "get your login",
+  "footText": "For Global Gate students",
+  "hi": "Hi! I'm GG-Bot",
+  "laterLabel": "Maybe later",
+  "launcherLabel": "Pre-CAS practice?",
+  "status": "AI INTERVIEW COACH · ONLINE",
+  "tags": [
+   "19 questions",
+   "AI score /100",
+   "Speaking tips"
+  ],
+  "text": "I'll ask you real questions on camera and score every answer out of 100 — with tips to make it stronger.",
+  "title": "Psst… wanna prepare for your *Pre-CAS interview?*"
+ },
+ "homeMeta": {
+  "description": "Study in the UK, Australia, Canada, USA, NZ, Japan or Korea from Nepal. Free counselling, admissions, visas and IELTS/PTE classes in Jadibuti, Kathmandu.",
+  "title": "UK & Study Abroad Consultancy in Kathmandu | Global Gate Jadibuti"
+ },
+ "hours": "Sunday–Friday · 8 AM – 6 PM",
+ "hoursNote": "closed Saturday",
+ "mapEmbed": "https://www.google.com/maps?q=27.6746625,85.3536094&z=17&output=embed",
+ "mapsUrl": "https://www.google.com/maps/place/Global+Gate+Educational+Consultancy+Jadibuti/@27.674667,85.3533701,20.75z/data=!4m14!1m7!3m6!1s0x39eb198a307baabf:0x53a05069e2ec6273!2sM9F3%2BVC9,+Kathmandu+44600!3b1!8m2!3d27.6746625!4d85.3536094!3m5!1s0x39eb190025d2c649:0x228047147a2fb3a3!8m2!3d27.67473!4d85.3536363!16s%2Fg%2F11z7rlkfk7",
+ "navCta": {
+  "href": "#contact",
+  "label": "Book free counseling",
+  "newTab": false
+ },
+ "navLinks": [
+  {
+   "href": "#about",
+   "label": "About",
+   "newTab": false
+  },
+  {
+   "href": "#services",
+   "label": "Services",
+   "newTab": false
+  },
+  {
+   "href": "#destinations",
+   "label": "Destinations",
+   "newTab": false
+  },
+  {
+   "href": "#reviews",
+   "label": "Reviews",
+   "newTab": false
+  },
+  {
+   "href": "/blog",
+   "label": "Blog",
+   "newTab": false
+  },
+  {
+   "href": "/videos",
+   "label": "Videos",
+   "newTab": false
+  },
+  {
+   "badge": "NEW",
+   "href": "https://www.ggecaiinterview.com/",
+   "label": "AI Interview",
+   "newTab": true
+  }
+ ],
+ "openingHours": "Su-Fr 08:00-18:00",
+ "phone": "015253297",
+ "phoneDisplay": "01-5253297",
+ "reviewUrl": "https://maps.google.com/?cid=2486065147583378339",
+ "socials": [
+  {
+   "href": "https://www.facebook.com/profile.php?id=61589623467706",
+   "label": "Facebook"
+  },
+  {
+   "href": "https://www.instagram.com/globalgateeduconsult.jadibuti",
+   "label": "Instagram"
+  },
+  {
+   "href": "https://www.tiktok.com/@globalgateedu.jadibuti",
+   "label": "TikTok"
+  },
+  {
+   "href": "https://www.youtube.com/@GlobalGateEduJadibuti",
+   "label": "YouTube"
+  }
+ ],
+ "stats": [
+  {
+   "l": "Students placed",
+   "n": "5000+"
+  },
+  {
+   "l": "Visa success",
+   "n": "98%"
+  },
+  {
+   "l": "Universities",
+   "n": "200+"
+  },
+  {
+   "l": "Years",
+   "n": "10+"
+  }
+ ],
+ "videosPage": {
+  "fullVideosTitle": "Guides, interview series and visa updates.",
+  "heading": "Watch before you apply.",
+  "label": "GLOBAL GATE ON YOUTUBE",
+  "metaDescription": "Short tips and full videos on UK, Australia, Japan and Korea student visas, Pre-CAS interviews and IELTS — from Global Gate Jadibuti, Kathmandu.",
+  "metaTitle": "Study Abroad Videos for Nepali Students | Global Gate Jadibuti",
+  "shortsTitle": "Quick tips in under a minute."
+ },
+ "whatsapp": "9779862349049",
+ "whatsappDisplay": "+977 986-2349049",
+ "whatsappMessage": "Hello! I would like to inquire about study abroad counseling at Global Gate Jadibuti."
+}

@@ -1,0 +1,217 @@
+{
+ "countries": [
+  {
+   "country": "United Kingdom",
+   "flag": "gb",
+   "intakes": [
+    {
+     "name": "January 2027",
+     "note": "Courses start in a few weeks — only if you already hold an offer and CAS.",
+     "status": "closed"
+    },
+    {
+     "name": "May 2027",
+     "note": "Limited courses. Apply by February–March 2027.",
+     "status": "closing"
+    },
+    {
+     "name": "September 2027",
+     "note": "Main intake, widest choice and most scholarships. Apply December 2026 – June 2027.",
+     "status": "open"
+    }
+   ],
+   "slug": "study-in-uk-from-nepal",
+   "visa": "Student visa: apply after you receive your CAS, up to 6 months before the course starts. Many universities run a Pre-CAS interview first."
+  },
+  {
+   "country": "Australia",
+   "flag": "au",
+   "intakes": [
+    {
+     "name": "February 2027",
+     "note": "Only realistic if you already have an offer — the CoE and visa still take weeks.",
+     "status": "closing"
+    },
+    {
+     "name": "July 2027",
+     "note": "Second main intake. Apply by March–April 2027.",
+     "status": "open"
+    },
+    {
+     "name": "November 2027",
+     "note": "Selected universities and colleges only.",
+     "status": "open"
+    }
+   ],
+   "slug": "study-in-australia-from-nepal",
+   "visa": "Subclass 500 visa: lodged after your CoE, with Genuine Student (GS) answers and proof of funds."
+  },
+  {
+   "country": "Canada",
+   "flag": "ca",
+   "intakes": [
+    {
+     "name": "January 2027",
+     "note": "Applications have closed for almost all colleges and universities.",
+     "status": "closed"
+    },
+    {
+     "name": "May 2027",
+     "note": "Small intake, mostly colleges.",
+     "status": "closing"
+    },
+    {
+     "name": "September 2027",
+     "note": "Main intake. Popular programs fill early — apply by January–March 2027.",
+     "status": "open"
+    }
+   ],
+   "slug": "study-in-canada-from-nepal",
+   "visa": "Study permit: most students need a Provincial Attestation Letter (PAL) and seats are capped, so early applications matter."
+  },
+  {
+   "country": "United States",
+   "flag": "us",
+   "intakes": [
+    {
+     "name": "Spring (January) 2027",
+     "note": "Deadlines have passed for most universities.",
+     "status": "closed"
+    },
+    {
+     "name": "Fall (August) 2027",
+     "note": "Main intake. Many deadlines fall between December 2026 and February 2027.",
+     "status": "open"
+    }
+   ],
+   "slug": "study-in-usa-from-nepal",
+   "visa": "F-1 visa: get your I-20, pay the SEVIS fee, then book your interview at the US Embassy in Kathmandu — slots fill fast."
+  },
+  {
+   "country": "New Zealand",
+   "flag": "nz",
+   "intakes": [
+    {
+     "name": "February 2027",
+     "note": "Only if your offer is already in hand.",
+     "status": "closing"
+    },
+    {
+     "name": "July 2027",
+     "note": "Apply by March–April 2027.",
+     "status": "open"
+    }
+   ],
+   "slug": "study-in-new-zealand-from-nepal",
+   "visa": "Student visa: apply after your offer of place; allow about 4–8 weeks for a decision."
+  },
+  {
+   "country": "Japan",
+   "flag": "jp",
+   "intakes": [
+    {
+     "name": "April 2027",
+     "note": "Language-school applications closed around October–November 2026.",
+     "status": "closed"
+    },
+    {
+     "name": "July 2027",
+     "note": "Some schools only. Apply by about February–March 2027.",
+     "status": "closing"
+    },
+    {
+     "name": "October 2027",
+     "note": "Second main intake. Apply by about April–May 2027 — start Japanese classes now.",
+     "status": "open"
+    }
+   ],
+   "slug": "study-in-japan-from-nepal",
+   "visa": "Your school applies for your Certificate of Eligibility (COE) in Japan; you then get the visa at the Embassy of Japan in Kathmandu."
+  },
+  {
+   "country": "South Korea",
+   "flag": "kr",
+   "intakes": [
+    {
+     "name": "March 2027",
+     "note": "Degree deadlines have mostly passed; some language programs may still have seats.",
+     "status": "closing"
+    },
+    {
+     "name": "June 2027",
+     "note": "Korean language programs (D-4). Apply by about March 2027.",
+     "status": "open"
+    },
+    {
+     "name": "September 2027",
+     "note": "Degrees (D-2) and language programs (D-4). Apply by about May–June 2027.",
+     "status": "open"
+    }
+   ],
+   "slug": "study-in-south-korea-from-nepal",
+   "visa": "D-4 visa for Korean language courses, D-2 for degrees — applied for at the Korean Embassy in Kathmandu after admission."
+  }
+ ],
+ "heroCtaLabel": "Check my deadline on WhatsApp",
+ "heroLead": "The September 2027 intake for the UK, Canada and the USA is open now, as are July 2027 for Australia and New Zealand and October 2027 for Japan. Deadlines differ by university, so treat these as typical windows and ask us for the exact date for your course.",
+ "heroSub": "When each country takes students, what is still open, and when to apply from Nepal.",
+ "heroTitle": "Study abroad intakes 2027.",
+ "heroWhatsappMessage": "Hi, I want to check the 2027 intake deadline for my course.",
+ "intakeFaqs": [
+  {
+   "a": "September is the main intake for the UK, Canada and the USA. Australia’s main intakes are February and July. Japan’s are April and October, and Korea’s are March and September.",
+   "q": "Which is the main intake for Nepali students?"
+  },
+  {
+   "a": "No. September 2027 (UK, Canada, USA), July 2027 (Australia, New Zealand), October 2027 (Japan) and June or September 2027 (Korea) are all open. Earlier applications get more course choice and scholarship chances.",
+   "q": "Is it too late to apply for 2027?"
+  },
+  {
+   "a": "Start 8–10 months before your intake for the UK, Canada and the USA, and about 6 months before for Australia, New Zealand, Japan and Korea. Your IELTS or PTE preparation usually takes the longest.",
+   "q": "How early should I start?"
+  },
+  {
+   "a": "Often yes. Many universities give a conditional offer first. You need the final score before the CAS (UK) or CoE (Australia), so book the test early.",
+   "q": "Can I apply before I have my IELTS or PTE score?"
+  },
+  {
+   "a": "Deadlines differ by university and course. Message us on WhatsApp with your course and country, or visit our Jadibuti office, and we will check the current deadline for you.",
+   "q": "How do I find the exact deadline for my course?"
+  }
+ ],
+ "metaDescription": "2027 intake dates and application windows for the UK, Australia, Canada, USA, New Zealand, Japan and Korea — what is open now and when to apply from Nepal.",
+ "metaTitle": "Study Abroad Intakes 2027 for Nepali Students | Global Gate",
+ "nowActions": [
+  {
+   "desc": "UK, Canada and USA: shortlist courses and start applications now. The best courses and scholarships go first.",
+   "title": "Aiming for September 2027?"
+  },
+  {
+   "desc": "Australia and New Zealand: have your documents ready and apply by March 2027.",
+   "title": "Aiming for July 2027?"
+  },
+  {
+   "desc": "Start language classes now and apply for the October 2027 (Japan) or September 2027 (Korea) intake.",
+   "title": "Japan or Korea?"
+  },
+  {
+   "desc": "Most offers need your score before the CAS or CoE. Aim to have it by February–March 2027.",
+   "title": "Book IELTS or PTE early"
+  }
+ ],
+ "planIntro": "The UK timeline most of our students follow — Canada and the USA are similar, just start a month or two earlier.",
+ "planTitle": "A September 2027 plan.",
+ "septemberPlan": [
+  "Dec–Feb: free counselling, shortlist universities, prepare for IELTS or PTE",
+  "Feb–May: apply and receive offers — conditional offers can come before your English score",
+  "May–Jul: accept your offer, pay the deposit, sit the Pre-CAS interview and get your CAS",
+  "Jun–Aug: apply for the student visa, then book flights and accommodation",
+  "September: fly out and start your course"
+ ],
+ "statusLabels": {
+  "closed": "Mostly closed",
+  "closing": "Closing soon",
+  "open": "Open — apply now"
+ },
+ "updated": "December 2026"
+}

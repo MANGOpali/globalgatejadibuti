@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { DESTINATIONS } from '../data/site'
+import { GLOBE_DESTINATIONS } from '../data/site'
 
 // Realistic 3D Earth drawn on a 2D canvas: NASA Blue Marble texture (public domain) mapped per pixel,
 // Natural Earth borders for Nepal and every destination, and planes flying each route from Kathmandu.
@@ -20,6 +20,9 @@ const CITIES = {
   JP: { label: 'TOKYO · JAPAN', lat: 35.7, lon: 139.7 },
   KR: { label: 'SEOUL · KOREA', lat: 37.6, lon: 127.0 },
 }
+
+// only destinations with a city above get a marker and route (a new country needs coordinates added here)
+const DESTINATIONS = GLOBE_DESTINATIONS.filter(d => CITIES[d.code])
 
 // lat/lon -> unit vector; east appears to the right when viewed from outside
 const ll = (lat, lon) => {

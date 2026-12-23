@@ -8,36 +8,30 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const SITE = 'https://www.globalgateconsultancyjadibuti.com.np'
+import { SITE_URL as SITE, ORG_NAME as ORG, INTAKES_PATH, breadcrumbLd as breadcrumb, destinationLd, serviceLd, localLd, intakesLd } from '../src/structuredData.js'
+
 const DIST = path.resolve('dist')
 const LOGO = `${SITE}/global_gate.png`
-const DEFAULT_IMAGE = `${SITE}/hearder.webp`
-const ORG = 'Global Gate Educational Consultancy — Jadibuti Branch'
 
 const load = async (file) => import(pathToFileURL(path.resolve(file)).href)
-const { destinations } = await load('src/data/destinations.js')
-const { servicePages } = await load('src/data/servicePages.js')
-const { localPages } = await load('src/data/localPages.js')
-const posts = JSON.parse(fs.readFileSync(path.resolve('src/data/posts.generated.json'), 'utf-8'))
-const videos = JSON.parse(fs.readFileSync(path.resolve('src/data/videos.generated.json'), 'utf-8'))
+// page content from Sanity, saved by scripts/fetch-content.mjs — the same files the app was built from
+const data = (file) => JSON.parse(fs.readFileSync(path.resolve('src/data', file), 'utf-8'))
+const settings = data('site.generated.json')
+const destinations = data('destinations.generated.json')
+const servicePages = data('servicePages.generated.json')
+const localPages = data('localPages.generated.json')
+const intakes = data('intakes.generated.json')
+const posts = data('posts.generated.json')
+const videos = data('videos.generated.json')
+const DEFAULT_IMAGE = settings.homeMeta.ogImage || `${SITE}/hearder.webp`
 
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8')
 const { renderRoute } = await load('dist-ssr/entry-server.js')
 const withBody = async (html, route) => html.replace('<div id="root"></div>', `<div id="root">${await renderRoute(route)}</div>`)
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-const breadcrumb = (items) => ({
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: it.url })),
-})
-const faqSchema = (faqs) => faqs?.length ? {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-} : null
 
-async function render({ route, title, description, image = DEFAULT_IMAGE, type = 'website', ld = {}, extraHead = '' }) {
+async function render({ route, title, description, image, type = 'website', ld = {}, extraHead = '' }) {
   const url = `${SITE}${route}`
   let html = template
   const meta = (attr, key, value) => {
@@ -51,10 +45,10 @@ async function render({ route, title, description, image = DEFAULT_IMAGE, type =
   meta('property', 'og:url', url)
   meta('property', 'og:title', title)
   meta('property', 'og:description', description)
-  meta('property', 'og:image', image)
+  meta('property', 'og:image', image || DEFAULT_IMAGE)
   meta('name', 'twitter:title', title)
   meta('name', 'twitter:description', description)
-  meta('name', 'twitter:image', image)
+  meta('name', 'twitter:image', image || DEFAULT_IMAGE)
   // the home page FAQ markup only belongs on the home page
   html = html.replace(/\s*<!-- JSON-LD Structured Data: FAQ Page[\s\S]*?<\/script>/, '')
   // same ids the pages use at runtime, so the app reuses these tags instead of adding duplicates
@@ -71,14 +65,14 @@ const pages = []
 
 pages.push({
   route: '/blog',
-  title: 'Study Abroad Blog — Visa Guides & Tips for Nepali Students | Global Gate',
-  description: "Visa guides, costs, scholarships, IELTS/PTE tips and university advice for Nepali students heading to the UK, Australia, Canada, Japan, Korea and more.",
+  title: settings.blogPage.metaTitle,
+  description: settings.blogPage.metaDescription,
 })
 
 pages.push({
   route: '/videos',
-  title: 'Study Abroad Videos for Nepali Students | Global Gate Jadibuti',
-  description: 'Short tips and full videos on UK, Australia, Japan and Korea student visas, Pre-CAS interviews and IELTS — from Global Gate Jadibuti, Kathmandu.',
+  title: settings.videosPage.metaTitle,
+  description: settings.videosPage.metaDescription,
   image: videos[0] ? `https://img.youtube.com/vi/${videos[0].id}/hqdefault.jpg` : DEFAULT_IMAGE,
   ld: {
     'video-schema': {
@@ -103,6 +97,8 @@ pages.push({
     },
   },
 })
+
+pages.push({ route: INTAKES_PATH, title: intakes.metaTitle, description: intakes.metaDescription, ld: intakesLd(intakes.intakeFaqs) })
 
 for (const p of posts) {
   const url = `${SITE}/blog/${p.slug}`
@@ -130,65 +126,10 @@ for (const p of posts) {
   })
 }
 
-for (const d of destinations) {
-  const url = `${SITE}/${d.slug}`
-  pages.push({
-    route: `/${d.slug}`,
-    title: d.metaTitle,
-    description: d.metaDescription,
-    image: d.heroImg,
-    ld: {
-      'dest-breadcrumb-ld': breadcrumb([{ name: 'Home', url: `${SITE}/` }, { name: 'Destinations', url: `${SITE}/#destinations` }, { name: `Study in ${d.country}`, url }]),
-      'dest-edu-ld': {
-        '@context': 'https://schema.org',
-        '@type': 'EducationalOrganization',
-        name: ORG,
-        url: SITE,
-        description: d.metaDescription,
-        address: { '@type': 'PostalAddress', addressLocality: 'Jadibuti, Kathmandu', addressCountry: 'NP' },
-      },
-    },
-  })
-}
-
-for (const s of servicePages) {
-  const url = `${SITE}/${s.slug}`
-  pages.push({
-    route: `/${s.slug}`,
-    title: s.metaTitle,
-    description: s.metaDescription,
-    image: s.heroImg,
-    ld: {
-      'sp-breadcrumb-ld': breadcrumb([{ name: 'Home', url: `${SITE}/` }, { name: 'Services', url: `${SITE}/#services` }, { name: s.title, url }]),
-      'sp-faq-ld': faqSchema(s.faqs),
-    },
-  })
-}
-
-for (const l of localPages) {
-  const url = `${SITE}/${l.slug}`
-  pages.push({
-    route: `/${l.slug}`,
-    title: l.metaTitle,
-    description: l.metaDescription,
-    image: l.heroImg,
-    ld: {
-      'lp-breadcrumb-ld': breadcrumb([{ name: 'Home', url: `${SITE}/` }, { name: l.title, url }]),
-      'lp-localbiz-ld': {
-        '@context': 'https://schema.org',
-        '@type': 'EducationalOrganization',
-        name: ORG,
-        url: `${SITE}/`,
-        telephone: '+977-1-5253297',
-        address: { '@type': 'PostalAddress', streetAddress: 'Jadibuti, Near Jadibuti Bus Park', addressLocality: 'Kathmandu', addressCountry: 'NP' },
-        areaServed: l.areaName,
-        openingHours: 'Su-Fr 08:00-18:00',
-        description: l.metaDescription,
-      },
-      'lp-faq-ld': faqSchema(l.faqs),
-    },
-  })
-}
+// destination, service and area pages: one per document in Sanity, with the same structured data the page sets at runtime
+for (const d of destinations) pages.push({ route: `/${d.slug}`, title: d.metaTitle, description: d.metaDescription, image: d.heroImg, ld: destinationLd(d) })
+for (const s of servicePages) pages.push({ route: `/${s.slug}`, title: s.metaTitle, description: s.metaDescription, image: s.heroImg, ld: serviceLd(s) })
+for (const l of localPages) pages.push({ route: `/${l.slug}`, title: l.metaTitle, description: l.metaDescription, image: l.heroImg, ld: localLd(l, settings) })
 
 for (const p of pages) await render(p)
 

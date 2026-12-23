@@ -2,41 +2,40 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
+import { SITE_URL as BASE_URL, INTAKES_PATH } from './src/structuredData.js'
+import { applyHomeHead, loadContent } from './scripts/home-head.mjs'
 
-const BASE_URL = 'https://www.globalgateconsultancyjadibuti.com.np'
+// content comes from Sanity via scripts/fetch-content.mjs (src/data/*.generated.json)
+const readData = (file) => JSON.parse(fs.readFileSync(path.resolve('src/data', file), 'utf-8'))
+
+// index.html's home title, description and structured data from the site settings
+function homeHeadPlugin() {
+  return {
+    name: 'home-head-from-content',
+    transformIndexHtml: { order: 'pre', handler: (html) => applyHomeHead(html, loadContent()) },
+  }
+}
 
 function sitemapPlugin() {
   return {
     name: 'generate-sitemap',
     closeBundle() {
-      // posts come from Sanity via scripts/fetch-content.mjs (src/data/posts.generated.json)
-      const posts = JSON.parse(fs.readFileSync(path.resolve('src/data/posts.generated.json'), 'utf-8'))
+      const posts = readData('posts.generated.json')
       const slugs = posts.map(p => p.slug)
       const dates = posts.map(p => p.isoDate)
 
       const today = new Date().toISOString().split('T')[0]
+      const page = (route, priority, changefreq = 'monthly') => ({ loc: `${BASE_URL}${route}`, lastmod: today, changefreq, priority })
 
+      // every destination / service / area page in Sanity gets its entry automatically
       const staticUrls = [
-        { loc: `${BASE_URL}/`,                        lastmod: today, changefreq: 'monthly', priority: '1.0' },
-        { loc: `${BASE_URL}/blog`,                    lastmod: today, changefreq: 'weekly',  priority: '0.9' },
-        { loc: `${BASE_URL}/videos`,                  lastmod: today, changefreq: 'weekly',  priority: '0.8' },
-        { loc: `${BASE_URL}/study-in-uk-from-nepal`,             lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/study-in-australia-from-nepal`,      lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/study-in-canada-from-nepal`,         lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/study-in-new-zealand-from-nepal`,    lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/study-in-usa-from-nepal`,            lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/study-in-japan-from-nepal`,          lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/study-in-south-korea-from-nepal`,    lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/ielts-classes-jadibuti`,             lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/pte-classes-jadibuti`,               lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/uk-student-visa-process`,            lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/australia-student-visa-process`,     lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/scholarships`,                       lastmod: today, changefreq: 'monthly', priority: '0.9' },
-        { loc: `${BASE_URL}/study-abroad-consultancy-jadibuti`,  lastmod: today, changefreq: 'monthly', priority: '0.8' },
-        { loc: `${BASE_URL}/educational-consultancy-jadibuti`,   lastmod: today, changefreq: 'monthly', priority: '0.8' },
-        { loc: `${BASE_URL}/study-abroad-consultancy-koteshwor`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
-        { loc: `${BASE_URL}/study-abroad-consultancy-baneshwor`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
-        { loc: `${BASE_URL}/study-abroad-consultancy-pepsicola`, lastmod: today, changefreq: 'monthly', priority: '0.8' },
+        page('/', '1.0'),
+        page('/blog', '0.9', 'weekly'),
+        page('/videos', '0.8', 'weekly'),
+        page(INTAKES_PATH, '0.9'),
+        ...readData('destinations.generated.json').map(d => page(`/${d.slug}`, '0.9')),
+        ...readData('servicePages.generated.json').map(s => page(`/${s.slug}`, '0.9')),
+        ...readData('localPages.generated.json').map(l => page(`/${l.slug}`, '0.8')),
       ]
 
       const postUrls = slugs.map((slug, i) => ({
@@ -64,7 +63,7 @@ function sitemapPlugin() {
 }
 
 export default defineConfig({
-  plugins: [react(), sitemapPlugin()],
+  plugins: [react(), homeHeadPlugin(), sitemapPlugin()],
   server: {
     port: 5000,
   },
