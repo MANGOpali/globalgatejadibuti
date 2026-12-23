@@ -2,7 +2,7 @@ export const servicePages = [
   {
     slug: 'ielts-classes-jadibuti',
     title: 'IELTS Classes in Jadibuti, Kathmandu',
-    metaTitle: 'IELTS Classes in Jadibuti Kathmandu 2026 | Global Gate — Expert Coaching',
+    metaTitle: 'IELTS Classes in Jadibuti, Kathmandu | Global Gate',
     metaDescription: 'Join the best IELTS preparation classes in Jadibuti, Kathmandu at Global Gate. Small batches, weekly mock tests, experienced instructors, and score guarantee programs. Band 6.0–7.5 target.',
     heroImg: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1400&h=700&fit=crop&auto=format',
     tagline: 'Small Batches · Mock Tests Every Week · Score Guarantee',
@@ -68,7 +68,7 @@ export const servicePages = [
   {
     slug: 'pte-classes-jadibuti',
     title: 'PTE Academic Classes in Jadibuti, Kathmandu',
-    metaTitle: 'PTE Classes in Jadibuti Kathmandu 2026 | Global Gate — PTE Coaching',
+    metaTitle: 'PTE Classes in Jadibuti, Kathmandu | Global Gate',
     metaDescription: 'PTE Academic preparation classes in Jadibuti, Kathmandu at Global Gate. Computer-based coaching, AI-scored mock tests, fast results in 48 hours. Target score 50–79 for visa and university.',
     heroImg: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&h=700&fit=crop&auto=format',
     tagline: 'Computer-Based · 48-Hour Results · AI-Scored Practice',
@@ -133,7 +133,7 @@ export const servicePages = [
   {
     slug: 'uk-student-visa-process',
     title: 'UK Student Visa Process from Nepal — Complete Guide 2026',
-    metaTitle: 'UK Student Visa Process from Nepal 2026 | Global Gate Jadibuti',
+    metaTitle: 'UK Student Visa Process from Nepal 2027 | Global Gate',
     metaDescription: 'Complete guide to the UK Student Route visa process from Nepal in 2026. CAS letter, financial requirements, IELTS scores, biometrics at VFS Kathmandu — step by step with Global Gate Jadibuti.',
     heroImg: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1400&h=700&fit=crop&auto=format',
     tagline: '98% Visa Approval · Step-by-Step Support · Jadibuti',
@@ -205,7 +205,7 @@ export const servicePages = [
   {
     slug: 'australia-student-visa-process',
     title: 'Australia Student Visa Process from Nepal — Complete Guide 2026',
-    metaTitle: 'Australia Student Visa Process from Nepal 2026 | Global Gate Jadibuti',
+    metaTitle: 'Australia Student Visa from Nepal 2027 | Global Gate',
     metaDescription: 'Complete guide to the Australia Student Visa Subclass 500 process from Nepal in 2026. GTE statement, financial proof, CoE, OSHC health insurance — step by step with Global Gate Jadibuti.',
     heroImg: 'https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=1400&h=700&fit=crop&auto=format',
     tagline: 'Subclass 500 · GTE Statement · 48 hrs/Fortnight Work Rights',
@@ -279,7 +279,7 @@ export const servicePages = [
   {
     slug: 'scholarships',
     title: 'Scholarships for Nepali Students Studying Abroad 2026',
-    metaTitle: 'Scholarships for Nepali Students 2026 | Global Gate Jadibuti — Study Abroad',
+    metaTitle: 'Scholarships for Nepali Students 2027 | Global Gate',
     metaDescription: 'Find scholarships for Nepali students to study in UK, Australia, Canada, New Zealand, and USA in 2026. Merit-based, government, and university scholarships — with Global Gate Jadibuti guidance.',
     heroImg: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1400&h=700&fit=crop&auto=format',
     tagline: 'Merit · Government · University Scholarships for Nepal',

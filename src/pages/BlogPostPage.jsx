@@ -37,7 +37,7 @@ export default function BlogPostPage() {
 
   useEffect(() => {
     if (!post) return
-    const url = `https://globalgateconsultancyjadibuti.com.np/blog/${post.slug}`
+    const url = `https://www.globalgateconsultancyjadibuti.com.np/blog/${post.slug}`
 
     document.title = post.metaTitle
 
@@ -68,12 +68,12 @@ export default function BlogPostPage() {
       author: {
         '@type': 'Organization',
         name: 'Global Gate Educational Consultancy — Jadibuti Branch',
-        url: 'https://globalgateconsultancyjadibuti.com.np',
+        url: 'https://www.globalgateconsultancyjadibuti.com.np',
       },
       publisher: {
         '@type': 'Organization',
         name: 'Global Gate Educational Consultancy',
-        logo: { '@type': 'ImageObject', url: 'https://globalgateconsultancyjadibuti.com.np/global_gate.png' },
+        logo: { '@type': 'ImageObject', url: 'https://www.globalgateconsultancyjadibuti.com.np/global_gate.png' },
       },
     }
 
@@ -81,8 +81,8 @@ export default function BlogPostPage() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home',  item: 'https://globalgateconsultancyjadibuti.com.np/' },
-        { '@type': 'ListItem', position: 2, name: 'Blog',  item: 'https://globalgateconsultancyjadibuti.com.np/blog' },
+        { '@type': 'ListItem', position: 1, name: 'Home',  item: 'https://www.globalgateconsultancyjadibuti.com.np/' },
+        { '@type': 'ListItem', position: 2, name: 'Blog',  item: 'https://www.globalgateconsultancyjadibuti.com.np/blog' },
         { '@type': 'ListItem', position: 3, name: post.title, item: url },
       ],
     }
@@ -110,14 +110,14 @@ export default function BlogPostPage() {
       if (s) s.remove()
       const b = document.getElementById('breadcrumb-ld')
       if (b) b.remove()
-      setMeta('link[rel="canonical"]',           'href',    'https://globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:url"]',         'content', 'https://globalgateconsultancyjadibuti.com.np/')
+      setMeta('link[rel="canonical"]',           'href',    'https://www.globalgateconsultancyjadibuti.com.np/')
+      setMeta('meta[property="og:url"]',         'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
       setMeta('meta[property="og:title"]',       'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti | Exclusive UK University Partner')
       setMeta('meta[property="og:description"]', 'content', "Nepal's exclusive authorized UK university consultancy in Jadibuti, Kathmandu.")
-      setMeta('meta[property="og:image"]',       'content', 'https://globalgateconsultancyjadibuti.com.np/hearder.webp')
+      setMeta('meta[property="og:image"]',       'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
       setMeta('meta[name="twitter:title"]',      'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti')
       setMeta('meta[name="twitter:description"]','content', "Nepal's exclusive UK university partner in Jadibuti.")
-      setMeta('meta[name="twitter:image"]',      'content', 'https://globalgateconsultancyjadibuti.com.np/hearder.webp')
+      setMeta('meta[name="twitter:image"]',      'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
     }
   }, [post])
 

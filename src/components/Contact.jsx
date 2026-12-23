@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { ArrowRight, Check } from './ui'
+import { track } from '../analytics'
 import { PHONE, PHONE_DISPLAY, WHATSAPP_DISPLAY, EMAIL, ADDRESS, HOURS, MAPS_URL, MAP_EMBED, waLink } from '../data/site'
 
 const DESTINATIONS = ['United Kingdom', 'Australia', 'Canada', 'New Zealand', 'USA', 'Japan', 'South Korea', 'Not decided yet']
@@ -36,7 +37,9 @@ export default function Contact() {
         import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
       )
       setSent(true)
+      track('generate_lead', { form: 'contact', destination: form.destination || 'unspecified', service: form.service || 'unspecified' })
     } catch {
+      track('form_error', { form: 'contact' })
       setError('Something went wrong. Please call us directly or try again.')
     } finally {
       setLoading(false)

@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
 
-const BASE_URL = 'https://globalgateconsultancyjadibuti.com.np'
+const BASE_URL = 'https://www.globalgateconsultancyjadibuti.com.np'
 
 function sitemapPlugin() {
   return {

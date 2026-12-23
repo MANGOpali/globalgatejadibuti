@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://globalgateconsultancyjadibuti.com.np/sitemap.xml
+Sitemap: https://www.globalgateconsultancyjadibuti.com.np/sitemap.xml
