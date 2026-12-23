@@ -1,12 +1,14 @@
 // Runs after `vite build`. Writes one HTML file per route (dist/blog/<slug>.html, dist/study-in-uk-from-nepal.html, …)
 // with that page's own <title>, description, canonical URL, Open Graph / Twitter preview tags and structured data,
 // so Google and link previews (WhatsApp, Facebook, LinkedIn) see the right details without running JavaScript.
-// The React app still boots normally on top. vercel.json rewrites /path to /path.html; anything else gets 404.html.
+// Each page's body is also rendered to real HTML (dist-ssr/entry-server.js, built with `vite build --ssr`), so crawlers
+// that don't run JavaScript (Bing, AI search, previews) see the full text; the browser app hydrates on top of it.
+// vercel.json rewrites /path to /path.html; anything else gets 404.html.
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const SITE = 'https://globalgateconsultancyjadibuti.com.np'
+const SITE = 'https://www.globalgateconsultancyjadibuti.com.np'
 const DIST = path.resolve('dist')
 const LOGO = `${SITE}/global_gate.png`
 const DEFAULT_IMAGE = `${SITE}/hearder.webp`
@@ -20,6 +22,8 @@ const posts = JSON.parse(fs.readFileSync(path.resolve('src/data/posts.generated.
 const videos = JSON.parse(fs.readFileSync(path.resolve('src/data/videos.generated.json'), 'utf-8'))
 
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8')
+const { renderRoute } = await load('dist-ssr/entry-server.js')
+const withBody = async (html, route) => html.replace('<div id="root"></div>', `<div id="root">${await renderRoute(route)}</div>`)
 
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const breadcrumb = (items) => ({
@@ -33,7 +37,7 @@ const faqSchema = (faqs) => faqs?.length ? {
   mainEntity: faqs.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 } : null
 
-function render({ route, title, description, image = DEFAULT_IMAGE, type = 'website', ld = {}, extraHead = '' }) {
+async function render({ route, title, description, image = DEFAULT_IMAGE, type = 'website', ld = {}, extraHead = '' }) {
   const url = `${SITE}${route}`
   let html = template
   const meta = (attr, key, value) => {
@@ -60,21 +64,21 @@ function render({ route, title, description, image = DEFAULT_IMAGE, type = 'webs
 
   const file = path.join(DIST, `${route.replace(/^\//, '')}.html`)
   fs.mkdirSync(path.dirname(file), { recursive: true })
-  fs.writeFileSync(file, html)
+  fs.writeFileSync(file, await withBody(html, route))
 }
 
 const pages = []
 
 pages.push({
   route: '/blog',
-  title: 'UK Study Abroad Blog — Visa Guides, University Tips & IELTS Advice | Global Gate Jadibuti',
-  description: "Expert guides for Nepali students studying in the UK — visa process, university rankings, IELTS tips, cost breakdowns, and post-study work rights. From Nepal's exclusive UK consultancy in Jadibuti.",
+  title: 'Study Abroad Blog — Visa Guides & Tips for Nepali Students | Global Gate',
+  description: "Visa guides, costs, scholarships, IELTS/PTE tips and university advice for Nepali students heading to the UK, Australia, Canada, Japan, Korea and more.",
 })
 
 pages.push({
   route: '/videos',
-  title: 'Videos — UK Visa & Study Abroad Tips for Nepali Students | Global Gate Jadibuti',
-  description: 'Watch our expert videos on UK student visa interviews, study abroad tips, and IELTS guidance for Nepali students. Global Gate Consultancy Jadibuti.',
+  title: 'Study Abroad Videos for Nepali Students | Global Gate Jadibuti',
+  description: 'Short tips and full videos on UK, Australia, Japan and Korea student visas, Pre-CAS interviews and IELTS — from Global Gate Jadibuti, Kathmandu.',
   image: videos[0] ? `https://img.youtube.com/vi/${videos[0].id}/hqdefault.jpg` : DEFAULT_IMAGE,
   ld: {
     'video-schema': {
@@ -186,11 +190,15 @@ for (const l of localPages) {
   })
 }
 
-pages.forEach(render)
+for (const p of pages) await render(p)
+
+// the home page keeps the head from index.html as it is
+fs.writeFileSync(path.join(DIST, 'index.html'), await withBody(template, '/'))
 
 // Unknown addresses: Vercel serves 404.html with a real 404 status; the app then shows its "wrong turn" page.
 const notFound = template
   .replace(/<title>[\s\S]*?<\/title>/, '<title>Page Not Found | Global Gate Jadibuti</title>')
   .replace('</head>', '    <meta name="robots" content="noindex" />\n  </head>')
 fs.writeFileSync(path.join(DIST, '404.html'), notFound)
-console.log(`[prerender] Wrote ${pages.length} page files with their own title, description and preview tags`)
+fs.rmSync(path.resolve('dist-ssr'), { recursive: true, force: true })
+console.log(`[prerender] Wrote ${pages.length + 1} page files with their own text, title, description and preview tags`)

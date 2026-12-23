@@ -17,7 +17,7 @@ export default function ServicePage() {
 
   useEffect(() => {
     if (!page) return
-    const url = `https://globalgateconsultancyjadibuti.com.np/${page.slug}`
+    const url = `https://www.globalgateconsultancyjadibuti.com.np/${page.slug}`
 
     document.title = page.metaTitle
 
@@ -42,8 +42,8 @@ export default function ServicePage() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home',     item: 'https://globalgateconsultancyjadibuti.com.np/' },
-        { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://globalgateconsultancyjadibuti.com.np/#services' },
+        { '@type': 'ListItem', position: 1, name: 'Home',     item: 'https://www.globalgateconsultancyjadibuti.com.np/' },
+        { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.globalgateconsultancyjadibuti.com.np/#services' },
         { '@type': 'ListItem', position: 3, name: page.title, item: url },
       ],
     }
@@ -70,14 +70,14 @@ export default function ServicePage() {
 
     return () => {
       ['sp-breadcrumb-ld', 'sp-faq-ld'].forEach(id => { const s = document.getElementById(id); if (s) s.remove() })
-      setMeta('link[rel="canonical"]',           'href',    'https://globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:url"]',         'content', 'https://globalgateconsultancyjadibuti.com.np/')
+      setMeta('link[rel="canonical"]',           'href',    'https://www.globalgateconsultancyjadibuti.com.np/')
+      setMeta('meta[property="og:url"]',         'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
       setMeta('meta[property="og:title"]',       'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti | Exclusive UK University Partner')
       setMeta('meta[property="og:description"]', 'content', "Nepal's exclusive authorized UK university consultancy in Jadibuti, Kathmandu.")
-      setMeta('meta[property="og:image"]',       'content', 'https://globalgateconsultancyjadibuti.com.np/hearder.webp')
+      setMeta('meta[property="og:image"]',       'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
       setMeta('meta[name="twitter:title"]',      'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti')
       setMeta('meta[name="twitter:description"]','content', "Nepal's exclusive UK university partner in Jadibuti.")
-      setMeta('meta[name="twitter:image"]',      'content', 'https://globalgateconsultancyjadibuti.com.np/hearder.webp')
+      setMeta('meta[name="twitter:image"]',      'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
     }
   }, [page])
 

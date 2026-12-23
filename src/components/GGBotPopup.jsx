@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import Robot from './Robot'
 import { ArrowUpRight } from './ui'
 import { aiInterviewUrl, waLink } from '../data/site'
@@ -9,8 +9,14 @@ const KEY = 'ggbot-state'
 const read = () => { try { return sessionStorage.getItem(KEY) } catch { return null } }
 const save = (v) => { try { sessionStorage.setItem(KEY, v) } catch { /* private mode */ } }
 
+// false while the pre-rendered HTML is being hydrated, true afterwards — keeps the first render identical to the server's
+const noSubscribe = () => () => {}
+const useHydrated = () => useSyncExternalStore(noSubscribe, () => true, () => false)
+
 export default function GGBotPopup() {
-  const [state, setState] = useState(() => (read() === 'min' ? 'min' : 'hidden'))
+  const hydrated = useHydrated()
+  const [picked, setState] = useState(null)
+  const state = picked ?? (hydrated && read() === 'min' ? 'min' : 'hidden')
 
   useEffect(() => {
     if (state !== 'hidden') return

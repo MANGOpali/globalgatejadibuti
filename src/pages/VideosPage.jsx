@@ -37,9 +37,9 @@ function VideoFrame({ video, activeId, setActiveId }) {
 export default function VideosPage() {
   const [activeId, setActiveId] = useState(null)
   useEffect(() => {
-    const title = 'Videos — UK Visa & Study Abroad Tips for Nepali Students | Global Gate Jadibuti'
-    const description = 'Watch our expert videos on UK student visa interviews, study abroad tips, and IELTS guidance for Nepali students. Global Gate Consultancy Jadibuti.'
-    const url = 'https://globalgateconsultancyjadibuti.com.np/videos'
+    const title = 'Study Abroad Videos for Nepali Students | Global Gate Jadibuti'
+    const description = 'Short tips and full videos on UK, Australia, Japan and Korea student visas, Pre-CAS interviews and IELTS — from Global Gate Jadibuti, Kathmandu.'
+    const url = 'https://www.globalgateconsultancyjadibuti.com.np/videos'
 
     document.title = title
 
@@ -76,7 +76,7 @@ export default function VideosPage() {
           publisher: {
             '@type': 'Organization',
             name: 'Global Gate Educational Consultancy Jadibuti',
-            url: 'https://globalgateconsultancyjadibuti.com.np',
+            url: 'https://www.globalgateconsultancyjadibuti.com.np',
           },
         },
       })),
@@ -95,8 +95,8 @@ export default function VideosPage() {
 
     return () => {
       const setM = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val) }
-      setM('link[rel="canonical"]', 'href', 'https://globalgateconsultancyjadibuti.com.np/')
-      setM('meta[property="og:url"]', 'content', 'https://globalgateconsultancyjadibuti.com.np/')
+      setM('link[rel="canonical"]', 'href', 'https://www.globalgateconsultancyjadibuti.com.np/')
+      setM('meta[property="og:url"]', 'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
       const s = document.getElementById('video-schema')
       if (s) s.remove()
     }

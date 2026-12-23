@@ -1,4 +1,4 @@
-export const SITE_URL = 'https://globalgateconsultancyjadibuti.com.np'
+export const SITE_URL = 'https://www.globalgateconsultancyjadibuti.com.np'
 export const PHONE = '015253297'
 export const PHONE_DISPLAY = '01-5253297'
 export const WHATSAPP = '9779862349049'

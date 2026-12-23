@@ -17,9 +17,9 @@ const TOPICS = {
 
 export default function BlogListPage() {
   useEffect(() => {
-    const title = 'UK Study Abroad Blog — Visa Guides, University Tips & IELTS Advice | Global Gate Jadibuti'
-    const description = "Expert guides for Nepali students studying in the UK — visa process, university rankings, IELTS tips, cost breakdowns, and post-study work rights. From Nepal's exclusive UK consultancy in Jadibuti."
-    const url = 'https://globalgateconsultancyjadibuti.com.np/blog'
+    const title = 'Study Abroad Blog — Visa Guides & Tips for Nepali Students | Global Gate'
+    const description = "Visa guides, costs, scholarships, IELTS/PTE tips and university advice for Nepali students heading to the UK, Australia, Canada, Japan, Korea and more."
+    const url = 'https://www.globalgateconsultancyjadibuti.com.np/blog'
 
     document.title = title
 
@@ -40,8 +40,8 @@ export default function BlogListPage() {
 
     return () => {
       const setM = (sel, attr, val) => { const el = document.querySelector(sel); if (el) el.setAttribute(attr, val) }
-      setM('link[rel="canonical"]', 'href', 'https://globalgateconsultancyjadibuti.com.np/')
-      setM('meta[property="og:url"]', 'content', 'https://globalgateconsultancyjadibuti.com.np/')
+      setM('link[rel="canonical"]', 'href', 'https://www.globalgateconsultancyjadibuti.com.np/')
+      setM('meta[property="og:url"]', 'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
     }
   }, [])
 

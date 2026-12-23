@@ -2,7 +2,7 @@ export const localPages = [
   {
     slug: 'study-abroad-consultancy-jadibuti',
     title: 'Study Abroad Consultancy in Jadibuti, Kathmandu',
-    metaTitle: 'Best Study Abroad Consultancy in Jadibuti Kathmandu 2026 | Global Gate',
+    metaTitle: 'Study Abroad Consultancy in Jadibuti, Kathmandu | Global Gate',
     metaDescription: 'Global Gate Educational Consultancy — Jadibuti\'s top-rated study abroad consultancy. UK, Australia, Canada, NZ, USA admissions, IELTS/PTE coaching, and visa guidance. Free counseling in Jadibuti.',
     heroImg: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1400&h=700&fit=crop&auto=format',
     badge: 'Jadibuti, Kathmandu',
@@ -67,7 +67,7 @@ export const localPages = [
   {
     slug: 'educational-consultancy-jadibuti',
     title: 'Educational Consultancy in Jadibuti, Kathmandu',
-    metaTitle: 'Educational Consultancy in Jadibuti Kathmandu 2026 | Global Gate',
+    metaTitle: 'Educational Consultancy in Jadibuti, Kathmandu | Global Gate',
     metaDescription: 'Global Gate is Jadibuti\'s leading educational consultancy — IELTS/PTE coaching, career counseling, scholarship guidance, and university admissions for UK, Australia, Canada, NZ, and USA.',
     heroImg: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1400&h=700&fit=crop&auto=format',
     badge: 'Educational Consultancy · Jadibuti',
@@ -132,7 +132,7 @@ export const localPages = [
   {
     slug: 'study-abroad-consultancy-koteshwor',
     title: 'Study Abroad Consultancy Near Koteshwor, Kathmandu',
-    metaTitle: 'Study Abroad Consultancy Near Koteshwor Kathmandu 2026 | Global Gate',
+    metaTitle: 'Study Abroad Consultancy near Koteshwor | Global Gate',
     metaDescription: 'Looking for a study abroad consultancy near Koteshwor, Kathmandu? Global Gate Jadibuti is 5 minutes from Koteshwor Chowk — UK, Australia, Canada, NZ, USA admissions and visa guidance.',
     heroImg: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1400&h=700&fit=crop&auto=format',
     badge: 'Serving Koteshwor Students',
@@ -196,7 +196,7 @@ export const localPages = [
   {
     slug: 'study-abroad-consultancy-baneshwor',
     title: 'Study Abroad Consultancy Near Baneshwor, Kathmandu',
-    metaTitle: 'Study Abroad Consultancy Near Baneshwor Kathmandu 2026 | Global Gate',
+    metaTitle: 'Study Abroad Consultancy near Baneshwor | Global Gate',
     metaDescription: 'Looking for a study abroad consultancy near Baneshwor, Kathmandu? Global Gate Jadibuti is 15 minutes east — UK, Australia, Canada, NZ, USA university admissions and visa processing.',
     heroImg: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&h=700&fit=crop&auto=format',
     badge: 'Serving Baneshwor Students',
@@ -260,7 +260,7 @@ export const localPages = [
   {
     slug: 'study-abroad-consultancy-pepsicola',
     title: 'Study Abroad Consultancy Near Pepsicola, Kathmandu',
-    metaTitle: 'Study Abroad Consultancy Near Pepsicola Kathmandu 2026 | Global Gate',
+    metaTitle: 'Study Abroad Consultancy near Pepsicola | Global Gate',
     metaDescription: 'Study abroad consultancy near Pepsicola, Kathmandu — Global Gate Jadibuti is 10 minutes from Pepsicola. UK, Australia, Canada, NZ, USA admissions, IELTS coaching, and visa guidance.',
     heroImg: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1400&h=700&fit=crop&auto=format',
     badge: 'Serving Pepsicola Students',
