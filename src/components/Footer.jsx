@@ -66,7 +66,6 @@ export default function Footer() {
             <Link to="/study-abroad-consultancy-koteshwor">Koteshwor students</Link>
             <Link to="/study-abroad-consultancy-baneshwor">Baneshwor students</Link>
             <Link to="/study-abroad-consultancy-pepsicola">Pepsicola students</Link>
-            <Link to="/review">Review us on Google</Link>
           </div>
         </div>
 

@@ -13,7 +13,7 @@ const TAGS = [
 
 // Sets this page's title, description, canonical URL, preview tags and structured data while it is open,
 // and puts the home page values back when the visitor leaves. scripts/prerender.mjs writes the same tags into the HTML.
-export function usePageMeta({ path, title, description, noindex = false, ld = {} }) {
+export function usePageMeta({ path, title, description, ld = {} }) {
   const ldKey = JSON.stringify(ld)
   useEffect(() => {
     const values = { title, description, url: `${SITE_URL}${path}` }
@@ -21,13 +21,6 @@ export function usePageMeta({ path, title, description, noindex = false, ld = {}
     const apply = (v) => TAGS.forEach(([sel, attr, key]) => document.querySelector(sel)?.setAttribute(attr, v[key]))
     document.title = title
     apply(values)
-
-    let robots = null
-    if (noindex) {
-      robots = document.querySelector('meta[name="robots"]') || Object.assign(document.createElement('meta'), { name: 'robots' })
-      robots.setAttribute('content', 'noindex')
-      document.head.appendChild(robots)
-    }
 
     const scripts = Object.entries(JSON.parse(ldKey)).map(([id, data]) => {
       let s = document.getElementById(id)
@@ -40,8 +33,7 @@ export function usePageMeta({ path, title, description, noindex = false, ld = {}
     return () => {
       document.title = home.title
       apply(home)
-      robots?.remove()
       scripts.forEach(s => s.remove())
     }
-  }, [path, title, description, noindex, ldKey])
+  }, [path, title, description, ldKey])
 }
