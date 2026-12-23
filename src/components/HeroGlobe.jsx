@@ -10,19 +10,15 @@ const TEXTURE = '/globe/earth.webp'
 const BORDERS = '/globe/countries.json'
 const TILT = 0.32
 
-const CITIES = {
-  NP: { label: 'KATHMANDU · NEPAL', lat: 27.7, lon: 85.3, color: '#EF4444' },
-  UK: { label: 'LONDON · UK', lat: 51.5, lon: -0.1 },
-  US: { label: 'NEW YORK · USA', lat: 40.7, lon: -74.0 },
-  CA: { label: 'TORONTO · CANADA', lat: 43.7, lon: -79.4 },
-  AU: { label: 'SYDNEY · AUSTRALIA', lat: -33.9, lon: 151.2 },
-  NZ: { label: 'AUCKLAND · NZ', lat: -36.8, lon: 174.8 },
-  JP: { label: 'TOKYO · JAPAN', lat: 35.7, lon: 139.7 },
-  KR: { label: 'SEOUL · KOREA', lat: 37.6, lon: 127.0 },
-}
+const HOME = { label: 'KATHMANDU · NEPAL', lat: 27.7, lon: 85.3, color: '#EF4444' }
 
-// only destinations with a city above get a marker and route (a new country needs coordinates added here)
-const DESTINATIONS = GLOBE_DESTINATIONS.filter(d => CITIES[d.code])
+// every destination with a globe position (set per destination in the admin)
+const DESTINATIONS = GLOBE_DESTINATIONS
+const CITY_NAMES = { UK: 'London', US: 'New York', CA: 'Toronto', AU: 'Sydney', NZ: 'Auckland', JP: 'Tokyo', KR: 'Seoul' }
+const cityOf = (d) => CITY_NAMES[d.code] || d.label.split('·')[0].trim().toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase())
+const listOf = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}` : a.join(''))
+const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+const GLOBE_LABEL = `Rotating 3D Earth with Nepal and our ${NUMBERS[DESTINATIONS.length] || DESTINATIONS.length} destination countries highlighted, and airplanes flying from Kathmandu to ${listOf(DESTINATIONS.map(cityOf))}`
 
 // lat/lon -> unit vector; east appears to the right when viewed from outside
 const ll = (lat, lon) => {
@@ -42,9 +38,9 @@ const project = (rot, cx, cy, R) => {
 const hexRgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]
 
 function buildRoutes() {
-  const a = ll(CITIES.NP.lat, CITIES.NP.lon)
+  const a = ll(HOME.lat, HOME.lon)
   return DESTINATIONS.map((d, i) => {
-    const b = ll(CITIES[d.code].lat, CITIES[d.code].lon)
+    const b = ll(d.lat, d.lon)
     const dot = a[0] * b[0] + a[1] * b[1] + a[2] * b[2], w = Math.acos(Math.max(-1, Math.min(1, dot))), sw = Math.sin(w)
     const arc = []
     for (let s = 0; s <= 80; s++) {
@@ -60,9 +56,11 @@ function buildMask(json, codes) {
   const W = 2048, H = 1024, c = document.createElement('canvas')
   c.width = W; c.height = H
   const x = c.getContext('2d')
+  // each country gets its own red level; spaced as widely as the number of countries allows
+  const step = Math.max(1, Math.min(28, Math.floor(255 / codes.length)))
   codes.forEach((code, k) => {
     const rings = json[code]; if (!rings) return
-    x.fillStyle = `rgb(${(k + 1) * 28},0,0)`
+    x.fillStyle = `rgb(${(k + 1) * step},0,0)`
     for (const ring of rings) {
       let prev = null, off = 0
       const pts = ring.map(p => {
@@ -79,7 +77,7 @@ function buildMask(json, codes) {
     }
   })
   const d = x.getImageData(0, 0, W, H).data, ids = new Uint8Array(W * H)
-  for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] > 128) ids[i] = Math.round(d[i * 4] / 28)
+  for (let i = 0; i < W * H; i++) if (d[i * 4 + 3] > 128) ids[i] = Math.round(d[i * 4] / step)
   return { w: W, h: H, ids }
 }
 
@@ -107,10 +105,10 @@ export default function HeroGlobe() {
     if (!canvas) return
     const routes = buildRoutes()
     const codes = ['NP', ...routes.map(r => r.code)]
-    const rgb = [null, hexRgb(CITIES.NP.color), ...routes.map(r => hexRgb(r.color))]
-    const colorOf = { NP: CITIES.NP.color }
+    const rgb = [null, hexRgb(HOME.color), ...routes.map(r => hexRgb(r.color))]
+    const colorOf = { NP: HOME.color }
     routes.forEach(r => { colorOf[r.code] = r.color })
-    const nepal = ll(CITIES.NP.lat, CITIES.NP.lon)
+    const nepal = ll(HOME.lat, HOME.lon)
 
     const st = { rot: -2.85, drag: null, hover: 0, tex: null, mask: null, shapes: null, geo: null, view: null, visible: true, raf: 0 }
     let reduced = false
@@ -296,7 +294,7 @@ export default function HeroGlobe() {
       for (const L of labels) {
         const right = L.x >= cx, el = pillRefs.current[L.code]
         ctx.font = '600 11px "Geist Mono", monospace'
-        const tw = L.code === 'NP' ? Math.ceil(ctx.measureText(CITIES.NP.label).width) + 24 : (el && el.offsetWidth) || 130
+        const tw = L.code === 'NP' ? Math.ceil(ctx.measureText(HOME.label).width) + 24 : (el && el.offsetWidth) || 130
         const ly = Math.max(L.y - 11, (right ? lastR : lastL) + 28)
         if (right) lastR = ly; else lastL = ly
         const lx = Math.max(4, Math.min(right ? L.x + 16 : L.x - 16 - tw, w - tw - 4))   // keep labels inside the canvas
@@ -304,7 +302,7 @@ export default function HeroGlobe() {
         ctx.beginPath(); ctx.moveTo(L.x, L.y); ctx.lineTo(right ? lx : lx + tw, ly + 11); ctx.stroke()
         if (L.code === 'NP') {
           ctx.fillStyle = '#C8202F'; ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(lx, ly, tw, 22, 11); else ctx.rect(lx, ly, tw, 22); ctx.fill()
-          ctx.fillStyle = '#FFFFFF'; ctx.fillText(CITIES.NP.label, lx + 12, ly + 15)
+          ctx.fillStyle = '#FFFFFF'; ctx.fillText(HOME.label, lx + 12, ly + 15)
         } else if (el) {
           el.style.transform = `translate(${Math.round(lx)}px,${Math.round(ly)}px)`
           el.style.visibility = 'visible'
@@ -350,11 +348,11 @@ export default function HeroGlobe() {
         ref={canvasRef}
         className="globe-canvas"
         role="img"
-        aria-label="Rotating 3D Earth with Nepal and our seven destination countries highlighted, and airplanes flying from Kathmandu to London, New York, Toronto, Sydney, Auckland, Tokyo and Seoul"
+        aria-label={GLOBE_LABEL}
       />
       {DESTINATIONS.map(d => {
         const setRef = (el) => { pillRefs.current[d.code] = el }
-        const inner = <><i style={{ background: d.color }} />{CITIES[d.code].label} ↗</>
+        const inner = <><i style={{ background: d.color }} />{d.label} ↗</>
         return d.to.startsWith('/#')
           ? <a key={d.code} ref={setRef} className="globe-pill" href={d.to}>{inner}</a>
           : <Link key={d.code} ref={setRef} className="globe-pill" to={d.to}>{inner}</Link>

@@ -2,9 +2,16 @@
  {
   "country": "United Kingdom",
   "flagCode": "gb",
+  "globe": {
+   "color": "#38BDF8",
+   "label": "LONDON · UK",
+   "lat": 51.5,
+   "lng": -0.1,
+   "show": true
+  },
   "heroImg": "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1400&h=700&fit=crop&auto=format",
-  "intro": "The United Kingdom is Nepal's most in-demand study destination in 2026. With world-class universities, a straightforward Student Route visa, and the 2-year Graduate Route visa that lets you work after graduation — the UK offers unmatched value. Global Gate Jadibuti is Nepal's exclusive authorized UK university partner, giving our students priority admission and a 98% visa approval rate.",
-  "metaDescription": "Study in the UK from Nepal with Nepal's exclusive authorized UK university partner. UK Student Route visa guidance, top university admissions, IELTS coaching — all from Jadibuti, Kathmandu.",
+  "intro": "The United Kingdom is Nepal's most in-demand study destination for 2027. With world-class universities, a straightforward Student Route visa, and the Graduate Route visa that lets you work after graduation — the UK offers unmatched value. Global Gate Jadibuti is Nepal's exclusive authorized UK university partner, giving our students priority admission and a 98% visa approval rate.",
+  "metaDescription": "Study in the UK from Nepal with Global Gate Jadibuti: Student visa guidance, top UK university admissions and IELTS coaching in Kathmandu.",
   "metaTitle": "Study in UK from Nepal 2027 | Global Gate Jadibuti",
   "order": 1,
   "relatedSlugs": [
@@ -28,11 +35,11 @@
    },
    {
     "label": "Visa Fee",
-    "value": "GBP 490 (courses over 6 months)"
+    "value": "GBP 558 (applying from outside the UK)"
    },
    {
     "label": "Financial Proof",
-    "value": "GBP 1,334/month (London) · GBP 1,023/month (outside London) for 9 months"
+    "value": "GBP 1,570/month (London) · GBP 1,203/month (outside London) for up to 9 months"
    },
    {
     "label": "Health Surcharge",
@@ -94,8 +101,8 @@
     "title": "Shorter, Cheaper Degrees"
    },
    {
-    "desc": "The Graduate Route visa lets you work in the UK for 2 years after graduation (3 years for PhD graduates) — without needing a job offer first.",
-    "title": "2-Year Post-Study Work Visa"
+    "desc": "The Graduate Route visa lets you work in the UK after graduation without a job offer — 18 months if you apply from 1 January 2027 (3 years for PhD graduates).",
+    "title": "Post-Study Work Visa"
    },
    {
     "desc": "4 of the world's top 10 universities are in the UK. Even mid-tier UK universities are globally recognized and respected by employers worldwide.",
@@ -110,9 +117,16 @@
  {
   "country": "Australia",
   "flagCode": "au",
+  "globe": {
+   "color": "#FACC15",
+   "label": "SYDNEY · AUSTRALIA",
+   "lat": -33.9,
+   "lng": 151.2,
+   "show": true
+  },
   "heroImg": "https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?w=1400&h=700&fit=crop&auto=format",
   "intro": "Australia remains one of the top 3 study destinations for Nepali students. With globally ranked universities, generous work rights of 48 hours per fortnight during studies, and a clear pathway to permanent residency — Australia offers exceptional value for ambitious Nepali students. Global Gate Jadibuti has successfully placed 1,000+ students in Australian universities.",
-  "metaDescription": "Study in Australia from Nepal with expert visa guidance, university admissions, and IELTS coaching at Global Gate Jadibuti, Kathmandu. Student visa subclass 500, top universities, work rights.",
+  "metaDescription": "Study in Australia from Nepal: Subclass 500 student visa guidance, university admissions and IELTS coaching at Global Gate Jadibuti, Kathmandu.",
   "metaTitle": "Study in Australia from Nepal 2027 | Global Gate Jadibuti",
   "order": 2,
   "relatedSlugs": [
@@ -134,15 +148,15 @@
    },
    {
     "label": "Visa Fee",
-    "value": "AUD 710 (approx.)"
+    "value": "AUD 2,500 (from 1 July 2026)"
    },
    {
     "label": "Financial Proof",
-    "value": "AUD 24,505/year for living + tuition fees for first year"
+    "value": "AUD 29,710/year for living + tuition fees for first year + travel"
    },
    {
-    "label": "GTE Statement",
-    "value": "Genuine Temporary Entrant statement required"
+    "label": "Genuine Student (GS)",
+    "value": "Answer the Genuine Student questions in your visa application"
    },
    {
     "label": "Processing Time",
@@ -174,7 +188,7 @@
    "University and course selection based on your goals",
    "Application and offer letter received",
    "Tuition fee payment (Confirmation of Enrolment — CoE issued)",
-   "Prepare GTE statement, financials, health insurance (OSHC)",
+   "Prepare Genuine Student answers, financials, health insurance (OSHC)",
    "Student Visa Subclass 500 application via ImmiAccount",
    "Health examination if required",
    "Visa granted — pre-departure orientation at our office"
@@ -215,9 +229,16 @@
  {
   "country": "Canada",
   "flagCode": "ca",
+  "globe": {
+   "color": "#FB923C",
+   "label": "TORONTO · CANADA",
+   "lat": 43.7,
+   "lng": -79.4,
+   "show": true
+  },
   "heroImg": "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?w=1400&h=700&fit=crop&auto=format",
-  "intro": "Canada has become the fastest-growing study destination for Nepali students, thanks to affordable tuition compared to the UK and USA, a 3-year Post-Graduation Work Permit (PGWP), and a clear pathway to Canadian permanent residency. The Student Direct Stream (SDS) program for Nepal makes visa processing significantly faster — often within 20 days.",
-  "metaDescription": "Study in Canada from Nepal with Student Direct Stream (SDS) visa guidance, college and university admissions, IELTS coaching — all at Global Gate Jadibuti, Kathmandu.",
+  "intro": "Canada has become the fastest-growing study destination for Nepali students, thanks to affordable tuition compared to the UK and USA, a 3-year Post-Graduation Work Permit (PGWP), and a clear pathway to Canadian permanent residency. The Student Direct Stream (SDS) closed in November 2024, so every Nepali student now applies through the regular study permit process — a clear study plan and strong financial proof matter more than ever.",
+  "metaDescription": "Study in Canada from Nepal: study permit guidance, college and university admissions and IELTS coaching at Global Gate Jadibuti, Kathmandu.",
   "metaTitle": "Study in Canada from Nepal 2027 | Global Gate Jadibuti",
   "order": 3,
   "relatedSlugs": [
@@ -230,7 +251,7 @@
   "requirements": [
    {
     "label": "IELTS Score",
-    "value": "6.0 overall (SDS) · 6.5+ for universities"
+    "value": "6.0–6.5 overall, depending on the college or university"
    },
    {
     "label": "Visa Type",
@@ -241,24 +262,24 @@
     "value": "CAD 150"
    },
    {
-    "label": "GIC Required",
-    "value": "CAD 10,000 (for SDS applicants)"
+    "label": "Attestation Letter",
+    "value": "PAL/TAL from the province — needed by most college and bachelor’s students"
    },
    {
     "label": "Financial Proof",
-    "value": "CAD 10,000+ living costs + tuition for first year"
+    "value": "CAD 23,448 living costs (1 year) + first-year tuition + travel"
    },
    {
     "label": "Processing Time",
-    "value": "20 days (SDS) · 8–12 weeks (regular stream)"
+    "value": "Varies by season — check IRCC processing times and apply early"
    }
   ],
   "showAiCallout": false,
   "slug": "study-in-canada-from-nepal",
   "stats": [
    {
-    "l": "SDS Processing",
-    "n": "20 days"
+    "l": "Study Permit Fee",
+    "n": "CAD 150"
    },
    {
     "l": "PGWP Work Permit",
@@ -274,16 +295,16 @@
    }
   ],
   "steps": [
-   "Free profile evaluation — SDS eligibility check",
+   "Free profile evaluation — study permit eligibility check",
    "College or university shortlisting",
    "Application and offer letter (Letter of Acceptance)",
-   "GIC arrangement at a Canadian bank (for SDS)",
+   "Provincial Attestation Letter (PAL/TAL) through your institution, if required",
    "IELTS score of 6.0+ confirmed",
    "Study Permit application via IRCC portal",
    "Medical exam and biometrics if required",
    "Port of Entry Letter received — pre-departure briefing"
   ],
-  "tagline": "SDS Fast-Track · PGWP · PR Pathway",
+  "tagline": "Study Permit · PGWP · PR Pathway",
   "universities": [
    "University of Toronto",
    "University of British Columbia",
@@ -299,8 +320,8 @@
   ],
   "whyStudy": [
    {
-    "desc": "Nepal is eligible for Canada's SDS program, which fast-tracks student visa processing to as little as 20 days — provided you have an IELTS score of 6.0 and a GIC (Guaranteed Investment Certificate).",
-    "title": "Student Direct Stream (SDS)"
+    "desc": "Canada closed the SDS fast-track in November 2024, so all Nepali students now apply through the regular study permit route. We help you prepare a clear study plan and strong financial proof — the two things IRCC looks at most.",
+    "title": "Regular Study Permit Route"
    },
    {
     "desc": "After completing a 2+ year program in Canada, you get a PGWP equal to the length of your studies — up to 3 years — to gain Canadian work experience toward PR.",
@@ -319,6 +340,13 @@
  {
   "country": "New Zealand",
   "flagCode": "nz",
+  "globe": {
+   "color": "#4ADE80",
+   "label": "AUCKLAND · NZ",
+   "lat": -36.8,
+   "lng": 174.8,
+   "show": true
+  },
   "heroImg": "https://images.unsplash.com/photo-1507699622108-4be3abd695ad?w=1400&h=700&fit=crop&auto=format",
   "intro": "New Zealand offers a unique combination of world-ranked universities, an extremely high quality of life, and one of the most straightforward student visa processes available. With strong post-study work rights and a welcoming, safe environment, New Zealand is an ideal destination for Nepali students seeking quality education without the high costs of the UK or Australia.",
   "metaDescription": "Study in New Zealand from Nepal — student visa guidance, university and polytechnic admissions, IELTS preparation at Global Gate Jadibuti, Kathmandu.",
@@ -341,11 +369,11 @@
    },
    {
     "label": "Visa Fee",
-    "value": "NZD 375 (approx.)"
+    "value": "From NZD 850"
    },
    {
     "label": "Financial Proof",
-    "value": "NZD 15,000/year for living costs + tuition"
+    "value": "NZD 20,000/year for living costs + tuition"
    },
    {
     "label": "Health Insurance",
@@ -422,6 +450,13 @@
  {
   "country": "United States",
   "flagCode": "us",
+  "globe": {
+   "color": "#A78BFA",
+   "label": "NEW YORK · USA",
+   "lat": 40.7,
+   "lng": -74,
+   "show": true
+  },
   "heroImg": "https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1400&h=700&fit=crop&auto=format",
   "intro": "The United States is home to the world's highest number of top-ranked universities and offers unparalleled academic diversity — from Ivy League research institutions to affordable community colleges with transfer pathways. For Nepali students, the USA offers strong scholarship opportunities, OPT work rights after graduation, and a globally recognized degree that opens doors worldwide.",
   "metaDescription": "Study in the USA from Nepal — F-1 student visa guidance, university admissions, GRE/TOEFL coaching, and scholarship search at Global Gate Jadibuti, Kathmandu.",
@@ -447,11 +482,11 @@
    },
    {
     "label": "Visa Fee",
-    "value": "USD 185 (MRV fee) + USD 350 (SEVIS fee)"
+    "value": "USD 185 (visa fee) + USD 350 (SEVIS fee); a new USD 250 visa integrity fee may also apply"
    },
    {
     "label": "Financial Proof",
-    "value": "Proof of funds for full first-year tuition + USD 10,000 living costs"
+    "value": "Proof of funds for first-year tuition and living costs, as shown on your I-20"
    },
    {
     "label": "Processing Time",
@@ -524,9 +559,16 @@
  {
   "country": "Japan",
   "flagCode": "jp",
+  "globe": {
+   "color": "#F472B6",
+   "label": "TOKYO · JAPAN",
+   "lat": 35.7,
+   "lng": 139.7,
+   "show": true
+  },
   "heroImg": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1400&h=700&fit=crop&auto=format",
   "intro": "Most Nepali students start in Japan at a Japanese language school, then move on to a vocational college (senmon gakko) or university. We handle the whole process from Jadibuti — choosing the school, preparing documents for the Certificate of Eligibility (COE), and the student visa at the Japanese Embassy in Kathmandu.",
-  "metaDescription": "Study in Japan from Nepal: Japanese language school, COE and student visa processing, then vocational college or university. Free counseling at Global Gate Jadibuti, Kathmandu.",
+  "metaDescription": "Study in Japan from Nepal: language school, COE and student visa processing, then college or university. Free counseling at Global Gate Jadibuti.",
   "metaTitle": "Study in Japan from Nepal 2027 | Student Visa | Global Gate",
   "order": 6,
   "relatedSlugs": [
@@ -619,9 +661,16 @@
  {
   "country": "South Korea",
   "flagCode": "kr",
+  "globe": {
+   "color": "#F8FAFC",
+   "label": "SEOUL · KOREA",
+   "lat": 37.6,
+   "lng": 127,
+   "show": true
+  },
   "heroImg": "https://images.unsplash.com/photo-1517154421773-0529f29ea451?w=1400&h=700&fit=crop&auto=format",
   "intro": "There are two main ways to study in South Korea. Start with a Korean language course at a university language institute on a D-4 visa, or go straight into a bachelor’s or master’s degree on a D-2 visa. Many students do D-4 first, reach TOPIK level 3, then move to a degree. We guide you through admission, documents and the visa.",
-  "metaDescription": "Study in South Korea from Nepal: Korean language course on a D-4 visa or a degree on a D-2 visa. Admission, documents and visa processing at Global Gate Jadibuti, Kathmandu.",
+  "metaDescription": "Study in South Korea from Nepal: Korean language course (D-4 visa) or a degree (D-2 visa). Admission and visa help at Global Gate Jadibuti, Kathmandu.",
   "metaTitle": "Study in Korea from Nepal 2027 | D-4 & D-2 Visa | Global Gate",
   "order": 7,
   "relatedSlugs": [

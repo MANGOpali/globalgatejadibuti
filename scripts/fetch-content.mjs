@@ -46,7 +46,7 @@ const SITE_QUERY = `{
     stats[]{n, l}, whyStudy[]{title, desc}, requirements[]{label, value},
     universitiesTitle, universities, steps,
     "relatedSlugs": relatedPosts[]->slug.current,
-    showAiCallout, videoCategories
+    showAiCallout, videoCategories, globe{show, label, lat, lng, color}
   },
   "servicePages": *[_type == "servicePage" && !(_id in path("drafts.**"))] | order(order asc) {
     "slug": slug.current, title, metaTitle, metaDescription, "heroImg": ${HERO},

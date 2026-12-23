@@ -29,27 +29,39 @@ const hostOf = (url) => { try { return new URL(url).host } catch { return '' } }
 // menu/footer links that point at the simulator get the same tracking tags
 export const linkHref = (href, placement) => (hostOf(href) && hostOf(href) === hostOf(AI_URL) ? aiInterviewUrl(placement) : href)
 
-// The 3D globe's look stays in code: marker code and colour per destination (by flag code), in globe order.
-// Names and links come from the destination pages, so a renamed page keeps working; a destination added in
-// Sanity that isn't listed here gets footer links but no globe marker (the globe has no coordinates for it).
-const GLOBE = [
-  { flag: 'gb', code: 'UK', color: '#38BDF8' },
-  { flag: 'us', code: 'US', color: '#A78BFA' },
-  { flag: 'ca', code: 'CA', color: '#FB923C' },
-  { flag: 'au', code: 'AU', color: '#FACC15' },
-  { flag: 'nz', code: 'NZ', color: '#4ADE80' },
-  { flag: 'jp', code: 'JP', color: '#F472B6' },
-  { flag: 'kr', code: 'KR', color: '#F8FAFC' },
-]
-// on the globe and its legend (in globe order)
-export const GLOBE_DESTINATIONS = GLOBE.flatMap(g => {
-  const d = destinations.find(x => x.flagCode === g.flag)
-  return d ? [{ code: g.code, name: d.country, to: `/${d.slug}`, color: g.color }] : []
-})
+// 3D globe markers. Each destination page has a "3D globe" tab in the admin (show, label, lat/lng, colour);
+// globe order = the destinations' list order. The values below are only a fallback for a destination whose
+// globe fields are empty (e.g. an older saved copy), so the globe never loses a marker.
+const GLOBE_FALLBACK = {
+  gb: { label: 'LONDON · UK', lat: 51.5, lng: -0.1, color: '#38BDF8' },
+  us: { label: 'NEW YORK · USA', lat: 40.7, lng: -74.0, color: '#A78BFA' },
+  ca: { label: 'TORONTO · CANADA', lat: 43.7, lng: -79.4, color: '#FB923C' },
+  au: { label: 'SYDNEY · AUSTRALIA', lat: -33.9, lng: 151.2, color: '#FACC15' },
+  nz: { label: 'AUCKLAND · NZ', lat: -36.8, lng: 174.8, color: '#4ADE80' },
+  jp: { label: 'TOKYO · JAPAN', lat: 35.7, lng: 139.7, color: '#F472B6' },
+  kr: { label: 'SEOUL · KOREA', lat: 37.6, lng: 127.0, color: '#F8FAFC' },
+}
+const SPARE_COLORS = ['#2DD4BF', '#A3E635', '#818CF8', '#FB7185', '#FBBF24']
+const isNum = (n) => typeof n === 'number' && Number.isFinite(n)
+// marker code = upper-case flag code (the country-shape file uses UK for gb)
+const globeCode = (flag) => (flag === 'gb' ? 'UK' : String(flag || '').toUpperCase())
+const globeOf = (d) => {
+  const g = d.globe || {}, f = GLOBE_FALLBACK[d.flagCode] || {}
+  if (g.show === false) return null
+  const lat = isNum(g.lat) ? g.lat : f.lat, lng = isNum(g.lng) ? g.lng : f.lng
+  if (!isNum(lat) || !isNum(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null
+  return { label: g.label || f.label || d.country.toUpperCase(), lat, lon: lng, color: g.color || f.color }
+}
+// on the globe and its legend (in list order)
+export const GLOBE_DESTINATIONS = destinations.flatMap((d, i) => {
+  const g = globeOf(d)
+  if (!g) return []
+  return [{ code: globeCode(d.flagCode), name: d.country, to: `/${d.slug}`, ...g, color: g.color || SPARE_COLORS[i % SPARE_COLORS.length] }]
+}).filter((d, i, all) => all.findIndex(x => x.code === d.code) === i)
 // Destinations shown in the footer: the globe ones first, then any others in their Sanity order.
 export const DESTINATIONS = [
   ...GLOBE_DESTINATIONS,
-  ...destinations.filter(d => !GLOBE.some(g => g.flag === d.flagCode)).map(d => ({ code: d.slug, name: d.country, to: `/${d.slug}` })),
+  ...destinations.filter(d => !GLOBE_DESTINATIONS.some(g => g.to === `/${d.slug}`)).map(d => ({ code: d.slug, name: d.country, to: `/${d.slug}` })),
 ]
 
 // Home page head values (index.html gets the same at build time); pages put these back when the visitor leaves them

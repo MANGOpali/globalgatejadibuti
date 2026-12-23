@@ -22,7 +22,7 @@ export default function Hero({ kicker, title, subtitle, primaryCtaLabel, seconda
         </div>
       </div>
       <div className="hero-strip">
-        <span style={{ display: 'flex', alignItems: 'center', gap: 20 }}>01 / 07 <span className="rule" /> DRAG TO SPIN · CLICK A COUNTRY</span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 20 }}>01 / {String(GLOBE_DESTINATIONS.length).padStart(2, '0')} <span className="rule" /> DRAG TO SPIN · CLICK A COUNTRY</span>
         <span className="legend">
           <span><i style={{ background: '#EF4444' }} />NEPAL</span>
           {GLOBE_DESTINATIONS.map(d => d.to.startsWith('/#')
