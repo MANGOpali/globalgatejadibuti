@@ -1,5 +1,5 @@
 import { SectionHead } from './ui'
-import { MAPS_URL } from '../data/site'
+import { MAPS_URL, REVIEW_URL } from '../data/site'
 
 const reviews = [
   { name: 'Sushant Karki', tag: 'UK VISA · 19 DAYS', text: 'Got my UK student visa approved in just 19 days. The team at Global Gate Jadibuti guided me through every document — from CAS to financial proof. Highly recommend to anyone planning to study in the UK.' },
@@ -16,7 +16,10 @@ export default function GoogleReviews() {
     <section className="section" id="reviews">
       <div className="wrap section-rule">
         <SectionHead label="GOOGLE REVIEWS" title="Started in Jadibuti. Studying abroad now.">
-          <a className="link-u" href={MAPS_URL} target="_blank" rel="noopener noreferrer">See all reviews on Google</a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px 20px' }}>
+            <a className="link-u" href={MAPS_URL} target="_blank" rel="noopener noreferrer">See all reviews on Google</a>
+            <a className="link-u" href={REVIEW_URL} target="_blank" rel="noopener noreferrer">Studied with us? Leave a review</a>
+          </div>
         </SectionHead>
         <div className="grid grid-270">
           {reviews.map(r => (

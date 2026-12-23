@@ -32,3 +32,14 @@ export const DESTINATIONS = [
   { code: 'JP', name: 'Japan', to: '/study-in-japan-from-nepal', color: '#F472B6' },
   { code: 'KR', name: 'South Korea', to: '/study-in-south-korea-from-nepal', color: '#F8FAFC' },
 ]
+
+// Home page head values (keep in sync with index.html); pages put these back when the visitor leaves them
+export const HOME_META = {
+  title: 'UK & Study Abroad Consultancy in Kathmandu | Global Gate Jadibuti',
+  description: 'Study in the UK, Australia, Canada, USA, NZ, Japan or Korea from Nepal. Free counselling, admissions, visas and IELTS/PTE classes in Jadibuti, Kathmandu.',
+}
+
+// Where the "Review us on Google" QR code and buttons go. Opens the Jadibuti listing on Google Maps.
+// For a link that opens the review box directly: Google Business Profile → "Ask for reviews" → copy the
+// g.page/r/…/review link and paste it here.
+export const REVIEW_URL = 'https://maps.google.com/?cid=2486065147583378339'

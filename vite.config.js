@@ -20,6 +20,7 @@ function sitemapPlugin() {
         { loc: `${BASE_URL}/`,                        lastmod: today, changefreq: 'monthly', priority: '1.0' },
         { loc: `${BASE_URL}/blog`,                    lastmod: today, changefreq: 'weekly',  priority: '0.9' },
         { loc: `${BASE_URL}/videos`,                  lastmod: today, changefreq: 'weekly',  priority: '0.8' },
+        { loc: `${BASE_URL}/study-abroad-intakes-2027`,          lastmod: today, changefreq: 'monthly', priority: '0.9' },
         { loc: `${BASE_URL}/study-in-uk-from-nepal`,             lastmod: today, changefreq: 'monthly', priority: '0.9' },
         { loc: `${BASE_URL}/study-in-australia-from-nepal`,      lastmod: today, changefreq: 'monthly', priority: '0.9' },
         { loc: `${BASE_URL}/study-in-canada-from-nepal`,         lastmod: today, changefreq: 'monthly', priority: '0.9' },

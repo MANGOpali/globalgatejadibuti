@@ -18,6 +18,8 @@ const load = async (file) => import(pathToFileURL(path.resolve(file)).href)
 const { destinations } = await load('src/data/destinations.js')
 const { servicePages } = await load('src/data/servicePages.js')
 const { localPages } = await load('src/data/localPages.js')
+const { INTAKES_PATH, INTAKES_META, intakesLd } = await load('src/data/intakes.js')
+const { REVIEW_PATH, REVIEW_META } = await load('src/data/reviewPage.js')
 const posts = JSON.parse(fs.readFileSync(path.resolve('src/data/posts.generated.json'), 'utf-8'))
 const videos = JSON.parse(fs.readFileSync(path.resolve('src/data/videos.generated.json'), 'utf-8'))
 
@@ -103,6 +105,11 @@ pages.push({
     },
   },
 })
+
+pages.push({ route: INTAKES_PATH, ...INTAKES_META, ld: intakesLd() })
+
+// printable review card: reachable by link/QR, kept out of search results
+pages.push({ route: REVIEW_PATH, ...REVIEW_META, extraHead: '    <meta name="robots" content="noindex" />\n' })
 
 for (const p of posts) {
   const url = `${SITE}/blog/${p.slug}`

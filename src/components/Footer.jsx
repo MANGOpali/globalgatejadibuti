@@ -58,6 +58,7 @@ export default function Footer() {
 
           <div className="foot-col">
             <span className="mono">EXPLORE</span>
+            <Link to="/study-abroad-intakes-2027">Intakes 2027</Link>
             <Link to="/blog">Blog</Link>
             <Link to="/videos">Videos</Link>
             <a href="/#faq">FAQ</a>
@@ -65,6 +66,7 @@ export default function Footer() {
             <Link to="/study-abroad-consultancy-koteshwor">Koteshwor students</Link>
             <Link to="/study-abroad-consultancy-baneshwor">Baneshwor students</Link>
             <Link to="/study-abroad-consultancy-pepsicola">Pepsicola students</Link>
+            <Link to="/review">Review us on Google</Link>
           </div>
         </div>
 

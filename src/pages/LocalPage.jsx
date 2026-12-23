@@ -5,7 +5,7 @@ import { getServicePageBySlug } from '../data/servicePages'
 import { getDestinationBySlug } from '../data/destinations'
 import Layout from '../components/Layout'
 import { ArrowRight, Crumbs, SectionHead, NumCards, CtaSlim, FaqList } from '../components/ui'
-import { waLink } from '../data/site'
+import { waLink, HOME_META } from '../data/site'
 
 export default function LocalPage() {
   const { pathname } = useLocation()
@@ -86,11 +86,11 @@ export default function LocalPage() {
       ['lp-breadcrumb-ld', 'lp-localbiz-ld', 'lp-faq-ld'].forEach(id => { const s = document.getElementById(id); if (s) s.remove() })
       setMeta('link[rel="canonical"]',           'href',    'https://www.globalgateconsultancyjadibuti.com.np/')
       setMeta('meta[property="og:url"]',         'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:title"]',       'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti | Exclusive UK University Partner')
-      setMeta('meta[property="og:description"]', 'content', "Nepal's exclusive authorized UK university consultancy in Jadibuti, Kathmandu.")
+      setMeta('meta[property="og:title"]',       'content', HOME_META.title)
+      setMeta('meta[property="og:description"]', 'content', HOME_META.description)
       setMeta('meta[property="og:image"]',       'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
-      setMeta('meta[name="twitter:title"]',      'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti')
-      setMeta('meta[name="twitter:description"]','content', "Nepal's exclusive UK university partner in Jadibuti.")
+      setMeta('meta[name="twitter:title"]',      'content', HOME_META.title)
+      setMeta('meta[name="twitter:description"]','content', HOME_META.description)
       setMeta('meta[name="twitter:image"]',      'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
     }
   }, [page])

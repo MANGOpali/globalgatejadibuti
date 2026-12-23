@@ -10,6 +10,8 @@ const DestinationPage = lazy(() => import('./pages/DestinationPage'))
 const ServicePage = lazy(() => import('./pages/ServicePage'))
 const LocalPage = lazy(() => import('./pages/LocalPage'))
 const VideosPage = lazy(() => import('./pages/VideosPage'))
+const IntakesPage = lazy(() => import('./pages/IntakesPage'))
+const ReviewPage = lazy(() => import('./pages/ReviewPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 export default function App() {
@@ -40,6 +42,8 @@ export default function App() {
         <Route path="/study-abroad-consultancy-baneshwor" element={<LocalPage />} />
         <Route path="/study-abroad-consultancy-pepsicola" element={<LocalPage />} />
         <Route path="/videos" element={<VideosPage />} />
+        <Route path="/study-abroad-intakes-2027" element={<IntakesPage />} />
+        <Route path="/review" element={<ReviewPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>

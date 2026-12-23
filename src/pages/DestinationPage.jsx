@@ -5,7 +5,7 @@ import { getPostBySlug } from '../data/blogPosts'
 import Layout from '../components/Layout'
 import PostCard from '../components/PostCard'
 import { ArrowRight, Crumbs, SectionHead, NumCards, Steps, CtaSlim, AICallout } from '../components/ui'
-import { waLink } from '../data/site'
+import { waLink, HOME_META } from '../data/site'
 import ShortsRow from '../components/ShortsRow'
 import { shortsForPage } from '../data/videos'
 
@@ -73,11 +73,11 @@ export default function DestinationPage() {
       ['dest-breadcrumb-ld', 'dest-edu-ld'].forEach(id => { const s = document.getElementById(id); if (s) s.remove() })
       setMeta('link[rel="canonical"]',           'href',    'https://www.globalgateconsultancyjadibuti.com.np/')
       setMeta('meta[property="og:url"]',         'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:title"]',       'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti | Exclusive UK University Partner')
-      setMeta('meta[property="og:description"]', 'content', "Nepal's exclusive authorized UK university consultancy in Jadibuti, Kathmandu.")
+      setMeta('meta[property="og:title"]',       'content', HOME_META.title)
+      setMeta('meta[property="og:description"]', 'content', HOME_META.description)
       setMeta('meta[property="og:image"]',       'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
-      setMeta('meta[name="twitter:title"]',      'content', 'Best UK Consultancy in Nepal — Global Gate Jadibuti')
-      setMeta('meta[name="twitter:description"]','content', "Nepal's exclusive UK university partner in Jadibuti.")
+      setMeta('meta[name="twitter:title"]',      'content', HOME_META.title)
+      setMeta('meta[name="twitter:description"]','content', HOME_META.description)
       setMeta('meta[name="twitter:image"]',      'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
     }
   }, [dest])
@@ -102,6 +102,7 @@ export default function DestinationPage() {
             <div className="hero-actions">
               <a href="/#contact" className="btn btn-red">Get a free profile check <ArrowRight /></a>
               <a href="#process" className="link-u">See the step-by-step process</a>
+              <Link to="/study-abroad-intakes-2027" className="link-u">2027 intake dates</Link>
             </div>
           </div>
           <div className="page-hero-media">
