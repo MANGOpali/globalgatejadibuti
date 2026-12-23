@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { ArrowRight, Check } from './ui'
 import { track } from '../analytics'
-import { PHONE, PHONE_DISPLAY, WHATSAPP_DISPLAY, EMAIL, ADDRESS, HOURS, MAPS_URL, MAP_EMBED, waLink } from '../data/site'
+import { PHONE, PHONE_DISPLAY, WHATSAPP_DISPLAY, EMAIL, ADDRESS, HOURS, HOURS_NOTE, MAPS_URL, MAP_EMBED, SETTINGS, waLink } from '../data/site'
 
-const DESTINATIONS = ['United Kingdom', 'Australia', 'Canada', 'New Zealand', 'USA', 'Japan', 'South Korea', 'Not decided yet']
-const SERVICES = ['University Admission', 'Visa Assistance', 'IELTS / PTE Preparation', 'AI Pre-CAS Interview Practice', 'Scholarship Guidance', 'Career Counseling', 'Pre-Departure Support']
+// drop-down options: "Contact form" tab of the site settings in Sanity
+const DESTINATIONS = SETTINGS.contactForm.destinations
+const SERVICES = SETTINGS.contactForm.services
 
 // Saves the enquiry as a lead in the admin portal (see LEADS.md). Resolves true/false, never throws.
 async function saveLead(form, company, elapsedMs) {
@@ -22,7 +23,8 @@ async function saveLead(form, company, elapsedMs) {
   }
 }
 
-export default function Contact() {
+// text from the home page's "Contact" section in Sanity; field labels and placeholders stay in code
+export default function Contact({ label, title, formNote, submitLabel, successTitle, successText }) {
   const [form, setForm] = useState({ name: '', phone: '', email: '', destination: '', service: '', message: '' })
   const [sent, setSent] = useState(false)
   const [loading, setLoading] = useState(false)
@@ -69,15 +71,15 @@ export default function Contact() {
   return (
     <section className="section" id="contact" style={{ paddingTop: 88 }}>
       <div className="wrap">
-        <span className="mono" style={{ display: 'block', marginBottom: 10 }}>CONTACT</span>
-        <h2 className="h3" style={{ marginBottom: 36 }}>Visit us in Jadibuti, or send a message.</h2>
+        {label && <span className="mono" style={{ display: 'block', marginBottom: 10 }}>{label}</span>}
+        <h2 className="h3" style={{ marginBottom: 36 }}>{title}</h2>
         <div className="contact-grid">
           <div className="form-card">
             {sent ? (
               <div className="form-success" role="status">
                 <span className="tick"><Check /></span>
-                <h3 style={{ fontWeight: 600, fontSize: 24 }}>Message received!</h3>
-                <p className="serif muted">Thank you, {form.name}. Our team will reach out within 24 hours.</p>
+                <h3 style={{ fontWeight: 600, fontSize: 24 }}>{successTitle}</h3>
+                <p className="serif muted">Thank you, {form.name}. {successText}</p>
                 <button type="button" className="btn btn-line" onClick={() => { setSent(false); setForm({ name: '', phone: '', email: '', destination: '', service: '', message: '' }); startedAt.current = Date.now() }}>Send another</button>
               </div>
             ) : (
@@ -115,8 +117,8 @@ export default function Contact() {
                 </div>
                 {error && <div className="form-error" role="alert">{error}</div>}
                 <div className="form-foot">
-                  <small>We reply within 24 hours. No spam, ever.</small>
-                  <button type="submit" className="btn btn-red" disabled={loading}>{loading ? 'Sending…' : <>Send message <ArrowRight /></>}</button>
+                  <small>{formNote}</small>
+                  <button type="submit" className="btn btn-red" disabled={loading}>{loading ? 'Sending…' : <>{`${submitLabel || 'Send message'} `}<ArrowRight /></>}</button>
                 </div>
               </form>
             )}
@@ -125,7 +127,7 @@ export default function Contact() {
           <aside className="contact-side">
             <div className="info-card">
               <div><span className="mono">ADDRESS</span>{ADDRESS}</div>
-              <div><span className="mono">HOURS</span>{HOURS} (closed Saturday)</div>
+              <div><span className="mono">HOURS</span>{HOURS}{HOURS_NOTE && ` (${HOURS_NOTE})`}</div>
               <div><span className="mono">PHONE</span><a href={`tel:${PHONE}`}>{PHONE_DISPLAY}</a></div>
               <div><span className="mono">WHATSAPP</span><a href={waLink()} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></div>
               <div><span className="mono">EMAIL</span><a href={`mailto:${EMAIL}`} style={{ wordBreak: 'break-all' }}>{EMAIL}</a></div>

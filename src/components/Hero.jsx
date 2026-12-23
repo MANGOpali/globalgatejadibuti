@@ -1,19 +1,20 @@
 import { Link } from 'react-router-dom'
 import HeroGlobe from './HeroGlobe'
-import { ArrowRight } from './ui'
-import { DESTINATIONS } from '../data/site'
+import { Accent, ArrowRight } from './ui'
+import { GLOBE_DESTINATIONS } from '../data/site'
 
-export default function Hero() {
+// text from the home page's "Hero" section in Sanity; the globe, strip and legend stay in code
+export default function Hero({ kicker, title, subtitle, primaryCtaLabel, secondaryCtaLabel }) {
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
       <div className="hero-grid">
         <div className="hero-copy">
-          <div className="hero-kicker">{'HONEST GUIDANCE.\nEXPERT VISA SUPPORT.\nREAL OFFER LETTERS.'}</div>
-          <h1 className="h1" id="hero-title">Your gate to <span className="accent">world-class</span> universities.</h1>
-          <p className="hero-sub">Nepal's most trusted study-abroad advisors, now in Jadibuti. Honest guidance, expert visa support and IELTS/PTE coaching in your neighbourhood.</p>
+          {kicker && <div className="hero-kicker">{kicker}</div>}
+          <h1 className="h1" id="hero-title"><Accent text={title} className="accent" /></h1>
+          {subtitle && <p className="hero-sub">{subtitle}</p>}
           <div className="hero-actions">
-            <a href="#contact" className="btn btn-red">Book free counseling <ArrowRight /></a>
-            <a href="#destinations" className="link-u">Explore destinations</a>
+            {primaryCtaLabel && <a href="#contact" className="btn btn-red">{`${primaryCtaLabel} `}<ArrowRight /></a>}
+            {secondaryCtaLabel && <a href="#destinations" className="link-u">{secondaryCtaLabel}</a>}
           </div>
         </div>
         <div className="hero-globe">
@@ -24,7 +25,7 @@ export default function Hero() {
         <span style={{ display: 'flex', alignItems: 'center', gap: 20 }}>01 / 07 <span className="rule" /> DRAG TO SPIN · CLICK A COUNTRY</span>
         <span className="legend">
           <span><i style={{ background: '#EF4444' }} />NEPAL</span>
-          {DESTINATIONS.map(d => d.to.startsWith('/#')
+          {GLOBE_DESTINATIONS.map(d => d.to.startsWith('/#')
             ? <a key={d.code} href={d.to}><i style={{ background: d.color }} />{d.name.toUpperCase()}</a>
             : <Link key={d.code} to={d.to}><i style={{ background: d.color }} />{d.name.toUpperCase()}</Link>)}
         </span>

@@ -1,99 +1,19 @@
-import { useEffect } from 'react'
 import { Link, useLocation, Navigate } from 'react-router-dom'
 import { getLocalPageBySlug } from '../data/localPages'
 import { getServicePageBySlug } from '../data/servicePages'
 import { getDestinationBySlug } from '../data/destinations'
 import Layout from '../components/Layout'
 import { ArrowRight, Crumbs, SectionHead, NumCards, CtaSlim, FaqList } from '../components/ui'
-import { waLink, HOME_META } from '../data/site'
+import { waLink, SETTINGS, PHONE, PHONE_DISPLAY, WHATSAPP_DISPLAY, HOURS, HOURS_NOTE, ADDRESS, MAPS_URL } from '../data/site'
+import { usePageMeta } from '../seo'
+import { localLd } from '../structuredData'
 
 export default function LocalPage() {
   const { pathname } = useLocation()
   const slug = pathname.replace(/^\//, '')
   const page = getLocalPageBySlug(slug)
 
-  useEffect(() => {
-    if (!page) return
-    const url = `https://www.globalgateconsultancyjadibuti.com.np/${page.slug}`
-
-    document.title = page.metaTitle
-
-    const setMeta = (sel, attr, val) => {
-      const el = document.querySelector(sel)
-      if (el) el.setAttribute(attr, val)
-    }
-
-    setMeta('meta[name="description"]',        'content', page.metaDescription)
-    setMeta('link[rel="canonical"]',           'href',    url)
-    setMeta('meta[property="og:title"]',       'content', page.metaTitle)
-    setMeta('meta[property="og:description"]', 'content', page.metaDescription)
-    setMeta('meta[property="og:image"]',       'content', page.heroImg)
-    setMeta('meta[property="og:url"]',         'content', url)
-    setMeta('meta[name="twitter:title"]',      'content', page.metaTitle)
-    setMeta('meta[name="twitter:description"]','content', page.metaDescription)
-    setMeta('meta[name="twitter:image"]',      'content', page.heroImg)
-
-    window.scrollTo(0, 0)
-
-    const breadcrumb = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.globalgateconsultancyjadibuti.com.np/' },
-        { '@type': 'ListItem', position: 2, name: page.title, item: url },
-      ],
-    }
-
-    const localBusiness = {
-      '@context': 'https://schema.org',
-      '@type': 'EducationalOrganization',
-      name: 'Global Gate Educational Consultancy — Jadibuti Branch',
-      url: 'https://www.globalgateconsultancyjadibuti.com.np/',
-      telephone: '+977-1-5253297',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: 'Jadibuti, Near Jadibuti Bus Park',
-        addressLocality: 'Kathmandu',
-        addressCountry: 'NP',
-      },
-      areaServed: page.areaName,
-      openingHours: 'Su-Fr 08:00-18:00',
-      description: page.metaDescription,
-    }
-
-    const faqSchema = page.faqs?.length ? {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: page.faqs.map(f => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    } : null
-
-    const inject = (id, data) => {
-      if (!data) return
-      let s = document.getElementById(id)
-      if (!s) { s = document.createElement('script'); s.id = id; s.type = 'application/ld+json'; document.head.appendChild(s) }
-      s.textContent = JSON.stringify(data)
-    }
-
-    inject('lp-breadcrumb-ld', breadcrumb)
-    inject('lp-localbiz-ld', localBusiness)
-    inject('lp-faq-ld', faqSchema)
-
-    return () => {
-      ['lp-breadcrumb-ld', 'lp-localbiz-ld', 'lp-faq-ld'].forEach(id => { const s = document.getElementById(id); if (s) s.remove() })
-      setMeta('link[rel="canonical"]',           'href',    'https://www.globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:url"]',         'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:title"]',       'content', HOME_META.title)
-      setMeta('meta[property="og:description"]', 'content', HOME_META.description)
-      setMeta('meta[property="og:image"]',       'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
-      setMeta('meta[name="twitter:title"]',      'content', HOME_META.title)
-      setMeta('meta[name="twitter:description"]','content', HOME_META.description)
-      setMeta('meta[name="twitter:image"]',      'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
-    }
-  }, [page])
+  usePageMeta(page ? { path: `/${page.slug}`, title: page.metaTitle, description: page.metaDescription, image: page.heroImg, ld: localLd(page, SETTINGS) } : null)
 
   if (!page) return <Navigate to="/" replace />
 
@@ -158,11 +78,11 @@ export default function LocalPage() {
               ))}
             </div>
             <aside className="office-card" style={{ flex: '1 1 320px' }}>
-              <div><span className="mono">ADDRESS</span>{page.officeInfo.address}</div>
-              <div><span className="mono">HOURS</span>{page.officeInfo.hours}</div>
-              <div><span className="mono">PHONE</span><a href={`tel:${page.officeInfo.phone}`}>{page.officeInfo.phone}</a></div>
-              <div><span className="mono">WHATSAPP</span><a href={waLink()} target="_blank" rel="noopener noreferrer">{page.officeInfo.whatsapp}</a></div>
-              <a href={page.officeInfo.mapLink} target="_blank" rel="noopener noreferrer" className="btn btn-white" style={{ alignSelf: 'flex-start', marginTop: 'auto' }}>Open in Google Maps ↗</a>
+              <div><span className="mono">ADDRESS</span>{page.officeAddress || ADDRESS}</div>
+              <div><span className="mono">HOURS</span>{HOURS_NOTE ? `${HOURS} (${HOURS_NOTE})` : HOURS}</div>
+              <div><span className="mono">PHONE</span><a href={`tel:${PHONE}`}>{PHONE_DISPLAY}</a></div>
+              <div><span className="mono">WHATSAPP</span><a href={waLink()} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></div>
+              <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-white" style={{ alignSelf: 'flex-start', marginTop: 'auto' }}>Open in Google Maps ↗</a>
             </aside>
           </div>
         </div>
@@ -199,7 +119,7 @@ export default function LocalPage() {
 
       <CtaSlim label={`FREE CONSULTATION · ${page.areaName.toUpperCase()}`} title="Walk in today. The first session is free.">
         <a href={waLink()} target="_blank" rel="noopener noreferrer" className="btn btn-dark">Message us first <ArrowRight /></a>
-        <a href="tel:015253297" className="btn btn-white">Call 01-5253297</a>
+        <a href={`tel:${PHONE}`} className="btn btn-white">{`Call ${PHONE_DISPLAY}`}</a>
       </CtaSlim>
     </Layout>
   )

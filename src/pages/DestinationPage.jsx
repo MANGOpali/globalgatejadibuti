@@ -1,93 +1,27 @@
-import { useEffect } from 'react'
 import { Link, useLocation, Navigate } from 'react-router-dom'
 import { getDestinationBySlug, destinations } from '../data/destinations'
 import { getPostBySlug } from '../data/blogPosts'
 import Layout from '../components/Layout'
 import PostCard from '../components/PostCard'
 import { ArrowRight, Crumbs, SectionHead, NumCards, Steps, CtaSlim, AICallout } from '../components/ui'
-import { waLink, HOME_META } from '../data/site'
+import { waLink } from '../data/site'
 import ShortsRow from '../components/ShortsRow'
 import { shortsForPage } from '../data/videos'
+import { usePageMeta } from '../seo'
+import { destinationLd } from '../structuredData'
 
 export default function DestinationPage() {
   const { pathname } = useLocation()
   const slug = pathname.replace(/^\//, '')
   const dest = getDestinationBySlug(slug)
 
-  useEffect(() => {
-    if (!dest) return
-    const url = `https://www.globalgateconsultancyjadibuti.com.np/${dest.slug}`
-
-    document.title = dest.metaTitle
-
-    const setMeta = (sel, attr, val) => {
-      const el = document.querySelector(sel)
-      if (el) el.setAttribute(attr, val)
-    }
-
-    setMeta('meta[name="description"]',        'content', dest.metaDescription)
-    setMeta('link[rel="canonical"]',           'href',    url)
-    setMeta('meta[property="og:title"]',       'content', dest.metaTitle)
-    setMeta('meta[property="og:description"]', 'content', dest.metaDescription)
-    setMeta('meta[property="og:image"]',       'content', dest.heroImg)
-    setMeta('meta[property="og:url"]',         'content', url)
-    setMeta('meta[name="twitter:title"]',      'content', dest.metaTitle)
-    setMeta('meta[name="twitter:description"]','content', dest.metaDescription)
-    setMeta('meta[name="twitter:image"]',      'content', dest.heroImg)
-
-    window.scrollTo(0, 0)
-
-    const breadcrumb = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home',         item: 'https://www.globalgateconsultancyjadibuti.com.np/' },
-        { '@type': 'ListItem', position: 2, name: 'Destinations', item: 'https://www.globalgateconsultancyjadibuti.com.np/#destinations' },
-        { '@type': 'ListItem', position: 3, name: `Study in ${dest.country}`, item: url },
-      ],
-    }
-
-    const ldEducation = {
-      '@context': 'https://schema.org',
-      '@type': 'EducationalOrganization',
-      name: 'Global Gate Educational Consultancy — Jadibuti Branch',
-      url: 'https://www.globalgateconsultancyjadibuti.com.np',
-      description: dest.metaDescription,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Jadibuti, Kathmandu',
-        addressCountry: 'NP',
-      },
-    }
-
-    const inject = (id, data) => {
-      let s = document.getElementById(id)
-      if (!s) { s = document.createElement('script'); s.id = id; s.type = 'application/ld+json'; document.head.appendChild(s) }
-      s.textContent = JSON.stringify(data)
-    }
-
-    inject('dest-breadcrumb-ld', breadcrumb)
-    inject('dest-edu-ld', ldEducation)
-
-    return () => {
-      ['dest-breadcrumb-ld', 'dest-edu-ld'].forEach(id => { const s = document.getElementById(id); if (s) s.remove() })
-      setMeta('link[rel="canonical"]',           'href',    'https://www.globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:url"]',         'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:title"]',       'content', HOME_META.title)
-      setMeta('meta[property="og:description"]', 'content', HOME_META.description)
-      setMeta('meta[property="og:image"]',       'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
-      setMeta('meta[name="twitter:title"]',      'content', HOME_META.title)
-      setMeta('meta[name="twitter:description"]','content', HOME_META.description)
-      setMeta('meta[name="twitter:image"]',      'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
-    }
-  }, [dest])
+  usePageMeta(dest ? { path: `/${dest.slug}`, title: dest.metaTitle, description: dest.metaDescription, image: dest.heroImg, ld: destinationLd(dest) } : null)
 
   if (!dest) return <Navigate to="/" replace />
 
   const relatedPosts = dest.relatedSlugs.map(s => getPostBySlug(s)).filter(Boolean)
   const otherDests = destinations.filter(d => d.slug !== slug)
-  const isUK = dest.slug === 'study-in-uk-from-nepal'
-  const pageShorts = shortsForPage(dest.slug)
+  const pageShorts = shortsForPage(dest)
 
   return (
     <Layout>
@@ -150,7 +84,7 @@ export default function DestinationPage() {
         </div>
       </section>
 
-      {isUK && (
+      {dest.showAiCallout && (
         <section className="section" style={{ paddingTop: 8 }}>
           <div className="wrap">
             <AICallout

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { aiInterviewUrl } from '../data/site'
+import { aiInterviewUrl, linkHref } from '../data/site'
 
 export const ArrowRight = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
@@ -13,6 +13,21 @@ export const Check = () => (
 const Plus = () => (
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>
 )
+
+// Text edited in Sanity marks red accent words with *stars*: "Your gate to *world-class* universities."
+export function Accent({ text = '', className }) {
+  return String(text).split('*').map((part, i) => (i % 2 ? <span key={i} className={className}>{part}</span> : part)).filter(p => p !== '')
+}
+
+// A menu/footer link from Sanity: "/page" → router link, "#section" / "/#section" / mailto: / tel: → plain link,
+// "open in new tab" → external link. Links to the AI interview site get its tracking tags for `placement`.
+export function NavItem({ link, placement, className, onClick }) {
+  const href = linkHref(link.href, placement)
+  const label = link.badge ? <>{`${link.label} `}<span className="badge-new">{link.badge}</span></> : link.label
+  if (link.newTab) return <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick}>{label}</a>
+  if (href.startsWith('/') && !href.includes('#')) return <Link to={href} className={className} onClick={onClick}>{label}</Link>
+  return <a href={href} onClick={onClick}>{label}</a>
+}
 
 export function SectionHead({ label, title, aside, children, id }) {
   return (

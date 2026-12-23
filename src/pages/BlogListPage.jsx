@@ -3,7 +3,10 @@ import { useEffect, useState } from 'react'
 import Layout from '../components/Layout'
 import PostCard from '../components/PostCard'
 import { ArrowRight, Crumbs, CtaSlim } from '../components/ui'
-import { waLink } from '../data/site'
+import { waLink, SETTINGS } from '../data/site'
+
+// heading and search-result text: "Blog & Videos pages" tab of the site settings in Sanity
+const PAGE = SETTINGS.blogPage
 import { sortedPosts } from '../data/posts'
 
 // a post can sit under several topics
@@ -17,8 +20,8 @@ const TOPICS = {
 
 export default function BlogListPage() {
   useEffect(() => {
-    const title = 'Study Abroad Blog — Visa Guides & Tips for Nepali Students | Global Gate'
-    const description = "Visa guides, costs, scholarships, IELTS/PTE tips and university advice for Nepali students heading to the UK, Australia, Canada, Japan, Korea and more."
+    const title = PAGE.metaTitle
+    const description = PAGE.metaDescription
     const url = 'https://www.globalgateconsultancyjadibuti.com.np/blog'
 
     document.title = title
@@ -55,10 +58,10 @@ export default function BlogListPage() {
         <Crumbs items={[{ label: 'Home', to: '/' }, { label: 'Blog' }]} />
         <div className="sec-head" style={{ paddingBottom: 32, borderBottom: '1px solid var(--line-2)', marginBottom: 0 }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 18, maxWidth: 780 }}>
-            <span className="mono">THE GLOBAL GATE BLOG</span>
-            <h1 className="h1">Guides for studying abroad from Nepal.</h1>
+            {PAGE.label && <span className="mono">{PAGE.label}</span>}
+            <h1 className="h1">{PAGE.heading}</h1>
           </div>
-          <p>Visas, costs, universities and test prep — written by the counsellors who handle these applications every day.</p>
+          {PAGE.intro && <p>{PAGE.intro}</p>}
         </div>
         <div className="filters" role="group" aria-label="Filter by topic">
           {['All', ...Object.keys(TOPICS)].map(t => (

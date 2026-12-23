@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Link, useLocation, Navigate } from 'react-router-dom'
 import { getServicePageBySlug } from '../data/servicePages'
 import { getPostBySlug } from '../data/blogPosts'
@@ -6,87 +5,24 @@ import { getDestinationBySlug } from '../data/destinations'
 import Layout from '../components/Layout'
 import PostCard from '../components/PostCard'
 import { ArrowRight, Crumbs, SectionHead, NumCards, Steps, CtaSlim, AICallout, FaqList } from '../components/ui'
-import { waLink, HOME_META } from '../data/site'
+import { waLink } from '../data/site'
 import ShortsRow from '../components/ShortsRow'
 import { shortsForPage } from '../data/videos'
+import { usePageMeta } from '../seo'
+import { serviceLd } from '../structuredData'
 
 export default function ServicePage() {
   const { pathname } = useLocation()
   const slug = pathname.replace(/^\//, '')
   const page = getServicePageBySlug(slug)
 
-  useEffect(() => {
-    if (!page) return
-    const url = `https://www.globalgateconsultancyjadibuti.com.np/${page.slug}`
-
-    document.title = page.metaTitle
-
-    const setMeta = (sel, attr, val) => {
-      const el = document.querySelector(sel)
-      if (el) el.setAttribute(attr, val)
-    }
-
-    setMeta('meta[name="description"]',        'content', page.metaDescription)
-    setMeta('link[rel="canonical"]',           'href',    url)
-    setMeta('meta[property="og:title"]',       'content', page.metaTitle)
-    setMeta('meta[property="og:description"]', 'content', page.metaDescription)
-    setMeta('meta[property="og:image"]',       'content', page.heroImg)
-    setMeta('meta[property="og:url"]',         'content', url)
-    setMeta('meta[name="twitter:title"]',      'content', page.metaTitle)
-    setMeta('meta[name="twitter:description"]','content', page.metaDescription)
-    setMeta('meta[name="twitter:image"]',      'content', page.heroImg)
-
-    window.scrollTo(0, 0)
-
-    const breadcrumb = {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home',     item: 'https://www.globalgateconsultancyjadibuti.com.np/' },
-        { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://www.globalgateconsultancyjadibuti.com.np/#services' },
-        { '@type': 'ListItem', position: 3, name: page.title, item: url },
-      ],
-    }
-
-    const faqSchema = page.faqs?.length ? {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: page.faqs.map(f => ({
-        '@type': 'Question',
-        name: f.q,
-        acceptedAnswer: { '@type': 'Answer', text: f.a },
-      })),
-    } : null
-
-    const inject = (id, data) => {
-      if (!data) return
-      let s = document.getElementById(id)
-      if (!s) { s = document.createElement('script'); s.id = id; s.type = 'application/ld+json'; document.head.appendChild(s) }
-      s.textContent = JSON.stringify(data)
-    }
-
-    inject('sp-breadcrumb-ld', breadcrumb)
-    inject('sp-faq-ld', faqSchema)
-
-    return () => {
-      ['sp-breadcrumb-ld', 'sp-faq-ld'].forEach(id => { const s = document.getElementById(id); if (s) s.remove() })
-      setMeta('link[rel="canonical"]',           'href',    'https://www.globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:url"]',         'content', 'https://www.globalgateconsultancyjadibuti.com.np/')
-      setMeta('meta[property="og:title"]',       'content', HOME_META.title)
-      setMeta('meta[property="og:description"]', 'content', HOME_META.description)
-      setMeta('meta[property="og:image"]',       'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
-      setMeta('meta[name="twitter:title"]',      'content', HOME_META.title)
-      setMeta('meta[name="twitter:description"]','content', HOME_META.description)
-      setMeta('meta[name="twitter:image"]',      'content', 'https://www.globalgateconsultancyjadibuti.com.np/hearder.webp')
-    }
-  }, [page])
+  usePageMeta(page ? { path: `/${page.slug}`, title: page.metaTitle, description: page.metaDescription, image: page.heroImg, ld: serviceLd(page) } : null)
 
   if (!page) return <Navigate to="/" replace />
 
   const relatedPosts = (page.relatedBlogSlugs || []).map(s => getPostBySlug(s)).filter(Boolean)
   const relatedDests = (page.relatedSlugs || []).map(s => getDestinationBySlug(s)).filter(Boolean)
-  const pageShorts = shortsForPage(page.slug)
-  const showAI = ['ielts-classes-jadibuti', 'pte-classes-jadibuti', 'uk-student-visa-process'].includes(page.slug)
+  const pageShorts = shortsForPage(page)
 
   return (
     <Layout>
@@ -144,7 +80,7 @@ export default function ServicePage() {
         </section>
       )}
 
-      {showAI && (
+      {page.showAiCallout && (
         <section className="section" style={{ paddingTop: 8 }}>
           <div className="wrap">
             <AICallout

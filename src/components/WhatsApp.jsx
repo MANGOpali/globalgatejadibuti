@@ -1,9 +1,9 @@
-import { waLink } from '../data/site'
+import { waLink, SETTINGS } from '../data/site'
 
 export default function WhatsApp() {
   return (
     <a
-      href={waLink('Hello! I would like to inquire about study abroad counseling at Global Gate Jadibuti.')}
+      href={waLink(SETTINGS.whatsappMessage)}
       className="wa-float"
       target="_blank"
       rel="noopener noreferrer"
