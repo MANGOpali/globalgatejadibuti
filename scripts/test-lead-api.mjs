@@ -66,7 +66,7 @@ await test('bad origin -> 403', async () => {
 })
 
 await test('allowed origins pass the origin check', async () => {
-  for (const origin of ['https://globalgateconsultancyjadibuti.com.np', 'https://globalgatejadibuti-git-admin-portal-team.vercel.app', 'https://globalgatejadibuti.vercel.app', 'http://localhost:5173']) {
+  for (const origin of ['https://globalgateconsultancyjadibuti.com.np', 'https://globalgatejadibuti-git-admin-portal-mangopalis-projects.vercel.app', 'https://globalgatejadibuti.vercel.app', 'http://localhost:5173']) {
     assert.equal((await call({ origin })).status, 200, origin)
   }
 })

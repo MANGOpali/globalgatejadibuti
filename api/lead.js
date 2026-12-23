@@ -14,7 +14,7 @@ const RATE_WINDOW_MS = 10 * 60 * 1000 // …per IP per 10 minutes (per function 
 
 const ALLOWED_ORIGINS = [
   /^https:\/\/(www\.)?globalgateconsultancyjadibuti\.com\.np$/,
-  /^https:\/\/globalgatejadibuti(-[a-z0-9-]+)?\.vercel\.app$/, // production alias + preview deployments
+  /^https:\/\/globalgatejadibuti(-[a-z0-9-]+-mangopalis-projects)?\.vercel\.app$/, // production alias + this team's preview deployments
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
 ]
 
