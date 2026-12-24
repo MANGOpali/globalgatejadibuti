@@ -499,7 +499,7 @@ p { margin: 0; }
 .list-rows span { flex: 2 1 300px; font-family: var(--serif); color: var(--muted); }
 .office-card { background: var(--navy); color: #fff; border-radius: var(--r-md); padding: 26px; display: flex; flex-direction: column; gap: 16px; font-size: 15px; }
 .office-card .mono { display: block; color: var(--on-navy-2); font-size: 11px; }
-.office-card a { color: #fff; }
+.office-card a:not(.btn) { color: #fff; }
 
 /* ---------- 404 ---------- */
 .nf { max-width: 1280px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; min-height: 60vh; }
