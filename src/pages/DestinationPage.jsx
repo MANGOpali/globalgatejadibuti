@@ -9,6 +9,7 @@ import ShortsRow from '../components/ShortsRow'
 import { shortsForPage } from '../data/videos'
 import { usePageMeta } from '../seo'
 import { destinationLd } from '../structuredData'
+import { CALC, CALC_PATH } from '../data/calculator'
 
 export default function DestinationPage() {
   const { pathname } = useLocation()
@@ -37,6 +38,7 @@ export default function DestinationPage() {
               <a href="/#contact" className="btn btn-red">Get a free profile check <ArrowRight /></a>
               <a href="#process" className="link-u">See the step-by-step process</a>
               <Link to="/study-abroad-intakes-2027" className="link-u">2027 intake dates</Link>
+              {CALC.countries.some(c => c.flag === dest.flagCode) && <Link to={`${CALC_PATH}?country=${dest.flagCode}`} className="link-u">How much money you need</Link>}
             </div>
           </div>
           <div className="page-hero-media">

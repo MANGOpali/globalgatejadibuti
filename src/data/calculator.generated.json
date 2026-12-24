@@ -1,0 +1,189 @@
+{
+ "countries": [
+  {
+   "askTravel": false,
+   "country": "United Kingdom",
+   "currency": "GBP",
+   "fees": [
+    {
+     "amount": 558,
+     "label": "Student visa application fee"
+    }
+   ],
+   "flag": "gb",
+   "healthPerYear": 776,
+   "livingFromSchool": false,
+   "livingOptions": [
+    {
+     "amount": 14130,
+     "label": "In London (9 months × £1,570)"
+    },
+    {
+     "amount": 10827,
+     "label": "Outside London (9 months × £1,203)"
+    }
+   ],
+   "otherFunds": [],
+   "rules": [
+    "Show your course fees for the first year (up to 9 months), minus anything already paid, plus living costs for up to 9 months.",
+    "Keep the money in the bank for at least 28 days in a row. The 28 days must end within 31 days of the date you apply.",
+    "The health surcharge is £776 for each year of your visa, paid when you apply. Your visa is usually a few months longer than your course, so the real amount can be a little higher."
+   ],
+   "slug": "study-in-uk-from-nepal",
+   "sourceUrl": "https://www.gov.uk/student-visa/money",
+   "symbol": "£"
+  },
+  {
+   "askTravel": false,
+   "country": "Australia",
+   "currency": "AUD",
+   "fees": [
+    {
+     "amount": 2500,
+     "label": "Student visa application charge"
+    }
+   ],
+   "flag": "au",
+   "livingFromSchool": false,
+   "livingOptions": [
+    {
+     "amount": 29710,
+     "label": "Living costs (12 months)"
+    }
+   ],
+   "otherFunds": [
+    {
+     "amount": 2000,
+     "label": "Travel costs (applying from Nepal)"
+    }
+   ],
+   "rules": [
+    "Show the first 12 months of course fees, minus anything already paid. If your course is 12 months or less, use the total cost.",
+    "You also need Overseas Student Health Cover (OSHC) for your whole stay. The price depends on the provider.",
+    "Bringing family? Add A$10,394 for a partner and A$4,449 for each child."
+   ],
+   "slug": "study-in-australia-from-nepal",
+   "sourceUrl": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500",
+   "symbol": "A$",
+   "healthPerYear": 0
+  },
+  {
+   "askTravel": true,
+   "country": "Canada",
+   "currency": "CAD",
+   "fees": [
+    {
+     "amount": 150,
+     "label": "Study permit fee"
+    },
+    {
+     "amount": 85,
+     "label": "Biometrics (fingerprints and photo)"
+    }
+   ],
+   "flag": "ca",
+   "livingFromSchool": false,
+   "livingOptions": [
+    {
+     "amount": 23448,
+     "label": "Living costs, first year (1 student, outside Quebec)"
+    }
+   ],
+   "otherFunds": [],
+   "rules": [
+    "You must also show your first-year tuition and money for travel to and from Canada.",
+    "The living-cost amount is for applications from 1 September 2026, outside Quebec. Quebec sets its own amounts.",
+    "Bringing family? The amount goes up for each family member. See the table on the official page."
+   ],
+   "slug": "study-in-canada-from-nepal",
+   "sourceUrl": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents/financial-support.html",
+   "symbol": "C$",
+   "healthPerYear": 0
+  },
+  {
+   "askTravel": false,
+   "country": "New Zealand",
+   "currency": "NZD",
+   "fees": [
+    {
+     "amount": 850,
+     "label": "Student visa fee (from)"
+    }
+   ],
+   "flag": "nz",
+   "livingFromSchool": false,
+   "livingOptions": [
+    {
+     "amount": 20000,
+     "label": "Living costs (1 year)"
+    }
+   ],
+   "otherFunds": [],
+   "rules": [
+    "If your course is shorter than 1 year, you need NZ$1,667 for each month instead.",
+    "You must have travel and health insurance from the start of your course until your visa ends.",
+    "The visa fee starts from NZ$850. The exact fee is shown when you apply online."
+   ],
+   "slug": "study-in-new-zealand-from-nepal",
+   "sourceUrl": "https://www.immigration.govt.nz/visas/fee-paying-student-visa/",
+   "symbol": "NZ$",
+   "healthPerYear": 0
+  },
+  {
+   "askTravel": false,
+   "country": "United States",
+   "currency": "USD",
+   "fees": [
+    {
+     "amount": 185,
+     "label": "F-1 visa application fee"
+    },
+    {
+     "amount": 350,
+     "label": "SEVIS I-901 fee"
+    }
+   ],
+   "flag": "us",
+   "livingFromSchool": true,
+   "livingOptions": [],
+   "otherFunds": [],
+   "rules": [
+    "Your university’s I-20 form shows the total you must prove for the first year: tuition plus living costs. Use those numbers.",
+    "Pay the SEVIS fee before your visa interview.",
+    "A new US$250 “visa integrity fee” became law in 2025. Check the US Embassy Kathmandu website to see if you have to pay it."
+   ],
+   "slug": "study-in-usa-from-nepal",
+   "sourceUrl": "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html",
+   "symbol": "US$",
+   "healthPerYear": 0
+  }
+ ],
+ "disclaimer": "This is an estimate to help you plan. Visa rules and fees change, so check the official page before you apply. Your exact amount depends on your course, your university and your family. Ask us to check your plan — it’s free.",
+ "faqs": [
+  {
+   "a": "Your first-year course fees (minus what you have already paid) plus living costs: £1,570 a month in London or £1,203 a month outside London, for up to 9 months. That is £14,130 or £10,827. The money must stay in the account for 28 days in a row.",
+   "q": "How much bank balance do I need for a UK student visa from Nepal?"
+  },
+  {
+   "a": "A$29,710 for 12 months of living costs, plus the first 12 months of course fees, plus A$2,000 for travel when you apply from Nepal. The visa application charge is A$2,500.",
+   "q": "How much money do I need for an Australian student visa?"
+  },
+  {
+   "a": "C$23,448 for one student for the first year (outside Quebec, for applications from 1 September 2026), plus your first-year tuition and money for travel.",
+   "q": "How much proof of funds do I need for Canada?"
+  },
+  {
+   "a": "Only when the government asks for them. Australia asks for a fixed A$2,000 for travel, which is included. For Canada you type your flight cost. Health insurance in Australia (OSHC) and New Zealand is extra and depends on the provider.",
+   "q": "Does the calculator include flights and health insurance?"
+  },
+  {
+   "a": "Our team checks them on the official government websites every 3 months. The date at the top of the page shows the last check.",
+   "q": "How often are these figures checked?"
+  }
+ ],
+ "heroLead": "Pick a country and type your first-year tuition. You will see the money you must show for your visa and the fees you pay when you apply. The figures come from each government’s official website.",
+ "heroTitle": "How much money do I need to study abroad?",
+ "metaDescription": "Work out the money you need for a UK, Australia, Canada, New Zealand or USA student visa from Nepal. Official 2026–27 figures. Free.",
+ "metaTitle": "Study Abroad Cost Calculator for Nepali Students (2027)",
+ "updated": "December 2026"
+}

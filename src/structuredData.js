@@ -3,6 +3,9 @@
 export const SITE_URL = 'https://www.globalgateconsultancyjadibuti.com.np'
 export const ORG_NAME = 'Global Gate Educational Consultancy — Jadibuti Branch'
 export const INTAKES_PATH = '/study-abroad-intakes-2027'
+export const CALC_PATH = '/study-abroad-cost-calculator'
+// "Study in the UK", not "Study in United Kingdom"
+export const countryLabel = (c = '') => (c === 'United Kingdom' ? 'the UK' : c === 'United States' ? 'the USA' : c)
 
 // "01-5253297" -> "+977-1-5253297"; "9779862349049" -> "+977-9862349049"
 export const intlPhone = (value = '') => {
@@ -63,4 +66,22 @@ export const localLd = (l, settings) => ({
 export const intakesLd = (faqs) => ({
   'intakes-breadcrumb-ld': breadcrumbLd([HOME, { name: 'Intakes 2027', url: `${SITE_URL}${INTAKES_PATH}` }]),
   'intakes-faq-ld': faqLd(faqs),
+})
+
+// calc = the costCalculator document (calculator.generated.json)
+export const calculatorLd = (calc) => ({
+  'calc-breadcrumb-ld': breadcrumbLd([HOME, { name: 'Cost calculator', url: `${SITE_URL}${CALC_PATH}` }]),
+  'calc-app-ld': {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: calc.heroTitle,
+    url: `${SITE_URL}${CALC_PATH}`,
+    description: calc.metaDescription,
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'NPR' },
+    provider: { '@type': 'EducationalOrganization', name: ORG_NAME, url: `${SITE_URL}/` },
+  },
+  'calc-faq-ld': faqLd(calc.faqs),
 })

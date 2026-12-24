@@ -73,6 +73,13 @@ const SITE_QUERY = `{
     countries[]{country, flag, "slug": destination->slug.current, intakes[]{name, status, note}, visa},
     planTitle, planIntro, septemberPlan, "intakeFaqs": faqs[]{q, a},
     metaTitle, metaDescription
+  },
+  "calculator": *[_id == "costCalculator"][0]{
+    updated, heroTitle, heroLead, disclaimer,
+    countries[]{country, flag, "slug": destination->slug.current, currency, symbol,
+      livingOptions[]{label, amount}, livingFromSchool, otherFunds[]{label, amount}, askTravel,
+      fees[]{label, amount}, healthPerYear, rules, sourceUrl},
+    "faqs": faqs[]{q, a}, metaTitle, metaDescription
   }
 }`
 
@@ -199,7 +206,7 @@ function clean(v) {
 const str = (v) => (typeof v === 'string' ? v.trim() : '')
 const arr = (v) => (Array.isArray(v) ? v : [])
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-const RESERVED = new Set(['blog', 'videos', 'api', 'assets', 'globe', 'study-abroad-intakes-2027', 'index', '404'])
+const RESERVED = new Set(['blog', 'videos', 'api', 'assets', 'globe', 'study-abroad-intakes-2027', 'study-abroad-cost-calculator', 'llms', 'index', '404'])
 
 // Each check returns the normalised data, or throws with the reason it can't be used.
 function need(obj, fields, what) {
@@ -264,6 +271,25 @@ function checkIntakes(raw) {
   return p
 }
 
+const lines = (v) => arr(v).filter(x => str(x?.label) && Number.isFinite(x?.amount) && x.amount >= 0)
+function checkCalculator(raw) {
+  if (!raw) throw new Error('costCalculator document not found')
+  const p = clean(raw)
+  need(p, ['updated', 'heroTitle', 'metaTitle', 'metaDescription'], 'costCalculator')
+  p.faqs = arr(p.faqs).filter(f => str(f.q) && str(f.a))
+  p.countries = arr(p.countries).filter(c => {
+    if (!str(c.country) || !/^[a-z]{2}$/.test(c.flag || '') || !/^[A-Z]{3}$/.test(c.currency || '') || !str(c.symbol)) { warn(`cost calculator: "${c.country || '?'}" is missing its name, flag, currency or symbol — left out`); return false }
+    return true
+  }).map(c => ({
+    ...c,
+    livingOptions: lines(c.livingOptions), otherFunds: lines(c.otherFunds), fees: lines(c.fees),
+    rules: arr(c.rules).filter(str), livingFromSchool: !!c.livingFromSchool, askTravel: !!c.askTravel,
+    healthPerYear: Number.isFinite(c.healthPerYear) && c.healthPerYear > 0 ? c.healthPerYear : 0,
+  }))
+  if (!p.countries.length) throw new Error('costCalculator has no usable countries')
+  return p
+}
+
 const PARTS = {
   'site.generated.json': (r) => checkSettings(r.settings),
   'home.generated.json': (r) => checkHome(r.home, r.reviews),
@@ -274,6 +300,7 @@ const PARTS = {
   'localPages.generated.json': (r) => checkList(r.localPages, 'localPage', ['slug', 'title', 'areaName', 'metaTitle', 'metaDescription'],
     ['stats', 'directions', 'whyCards', 'services', 'faqs', 'relatedSlugs', 'relatedDestSlugs']),
   'intakes.generated.json': (r) => checkIntakes(r.intakes),
+  'calculator.generated.json': (r) => checkCalculator(r.calculator),
 }
 
 async function pages() {
@@ -318,7 +345,7 @@ async function pages() {
   })
   const n = (f) => data[f].length
   console.log(`[content] Pages: settings, home (${data['home.generated.json'].sections.length} sections, ${data['home.generated.json'].reviews.length} reviews), ` +
-    `${n('destinations.generated.json')} destinations, ${n('servicePages.generated.json')} services, ${n('localPages.generated.json')} area pages, intakes — ` +
+    `${n('destinations.generated.json')} destinations, ${n('servicePages.generated.json')} services, ${n('localPages.generated.json')} area pages, intakes, cost calculator — ` +
     (saved.length ? `saved copy used for ${saved.length === Object.keys(PARTS).length ? 'all of them' : saved.join(', ')}` : 'all from Sanity'))
 }
 

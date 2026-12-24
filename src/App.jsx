@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import HomePage from './pages/HomePage'
 import PageErrorBoundary from './components/PageErrorBoundary'
-import { INTAKES_PATH } from './structuredData'
+import { INTAKES_PATH, CALC_PATH } from './structuredData'
 // page slugs from Sanity (scripts/fetch-content.mjs), so a new destination/service/area page gets its route automatically
 import routes from './data/routes.generated.json'
 
@@ -14,6 +14,7 @@ const ServicePage = lazy(() => import('./pages/ServicePage'))
 const LocalPage = lazy(() => import('./pages/LocalPage'))
 const VideosPage = lazy(() => import('./pages/VideosPage'))
 const IntakesPage = lazy(() => import('./pages/IntakesPage'))
+const CostCalculatorPage = lazy(() => import('./pages/CostCalculatorPage'))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         {routes.areas.map(slug => <Route key={slug} path={`/${slug}`} element={<LocalPage />} />)}
         <Route path="/videos" element={<VideosPage />} />
         <Route path={INTAKES_PATH} element={<IntakesPage />} />
+        <Route path={CALC_PATH} element={<CostCalculatorPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>

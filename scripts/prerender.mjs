@@ -8,7 +8,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import { SITE_URL as SITE, ORG_NAME as ORG, INTAKES_PATH, breadcrumbLd as breadcrumb, destinationLd, serviceLd, localLd, intakesLd } from '../src/structuredData.js'
+import { SITE_URL as SITE, ORG_NAME as ORG, INTAKES_PATH, CALC_PATH, breadcrumbLd as breadcrumb, destinationLd, serviceLd, localLd, intakesLd, calculatorLd } from '../src/structuredData.js'
 
 const DIST = path.resolve('dist')
 const LOGO = `${SITE}/global_gate.png`
@@ -21,6 +21,7 @@ const destinations = data('destinations.generated.json')
 const servicePages = data('servicePages.generated.json')
 const localPages = data('localPages.generated.json')
 const intakes = data('intakes.generated.json')
+const calculator = data('calculator.generated.json')
 const posts = data('posts.generated.json')
 const videos = data('videos.generated.json')
 const DEFAULT_IMAGE = settings.homeMeta.ogImage || `${SITE}/hearder.webp`
@@ -99,6 +100,7 @@ pages.push({
 })
 
 pages.push({ route: INTAKES_PATH, title: intakes.metaTitle, description: intakes.metaDescription, ld: intakesLd(intakes.intakeFaqs) })
+pages.push({ route: CALC_PATH, title: calculator.metaTitle, description: calculator.metaDescription, ld: calculatorLd(calculator) })
 
 for (const p of posts) {
   const url = `${SITE}/blog/${p.slug}`
@@ -118,7 +120,7 @@ for (const p of posts) {
         image: p.img,
         datePublished: p.isoDate,
         mainEntityOfPage: url,
-        author: { '@type': 'Organization', name: ORG, url: SITE },
+        author: { '@type': 'Organization', '@id': `${SITE}/#organization`, name: ORG, url: SITE },
         publisher: { '@type': 'Organization', name: 'Global Gate Educational Consultancy', logo: { '@type': 'ImageObject', url: LOGO } },
       },
       'breadcrumb-ld': breadcrumb([{ name: 'Home', url: `${SITE}/` }, { name: 'Blog', url: `${SITE}/blog` }, { name: p.title, url }]),

@@ -2,7 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import fs from 'fs'
 import path from 'path'
-import { SITE_URL as BASE_URL, INTAKES_PATH } from './src/structuredData.js'
+import { SITE_URL as BASE_URL, INTAKES_PATH, CALC_PATH } from './src/structuredData.js'
 import { applyHomeHead, loadContent } from './scripts/home-head.mjs'
 
 // content comes from Sanity via scripts/fetch-content.mjs (src/data/*.generated.json)
@@ -33,6 +33,7 @@ function sitemapPlugin() {
         page('/blog', '0.9', 'weekly'),
         page('/videos', '0.8', 'weekly'),
         page(INTAKES_PATH, '0.9'),
+        page(CALC_PATH, '0.9'),
         ...readData('destinations.generated.json').map(d => page(`/${d.slug}`, '0.9')),
         ...readData('servicePages.generated.json').map(s => page(`/${s.slug}`, '0.9')),
         ...readData('localPages.generated.json').map(l => page(`/${l.slug}`, '0.8')),
