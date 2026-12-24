@@ -36,7 +36,14 @@ const SITE_QUERY = `{
   "home": *[_id == "homePage"][0]{
     sections[]{
       ...,
-      _type == "homeAbout" => {"imageUrl": coalesce(image.asset->url + "?w=900&h=1100&fit=crop&auto=format", imageUrl)}
+      _type == "homeAbout" => {
+        "imageUrl": coalesce(image.asset->url + "?w=900&h=1100&fit=crop&auto=format", imageUrl),
+        "photos": photos[defined(asset)]{
+          "url": asset->url + "?w=900&h=1100&fit=crop&auto=format&q=80" +
+            select(defined(hotspot) => "&crop=focalpoint&fp-x=" + string(hotspot.x) + "&fp-y=" + string(hotspot.y), ""),
+          alt
+        }
+      }
     }
   },
   "reviews": *[_type == "review" && showOnHome != false && !(_id in path("drafts.**"))] | order(order asc){name, tag, text},

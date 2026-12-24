@@ -174,7 +174,13 @@ p { margin: 0; }
 /* ---------- about ---------- */
 .about { display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch; }
 .about-media { flex: 1 1 440px; min-width: 0; position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 520px; background: var(--line-2); }
-.about-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.about-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .9s ease; }
+.about-media img.on { opacity: 1; }
+.about-nav { position: absolute; top: 16px; right: 16px; display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(14, 20, 36, .6); backdrop-filter: blur(6px); color: #fff; font-family: var(--mono); font-size: 11px; }
+.about-nav span { min-width: 44px; text-align: center; }
+.about-nav button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 18px; line-height: 1; cursor: pointer; }
+.about-nav button:hover, .about-nav button:focus-visible { background: rgba(255, 255, 255, .18); }
+@media (prefers-reduced-motion: reduce) { .about-media img { transition: none; } }
 .about-stats { position: absolute; left: 16px; right: 16px; bottom: 16px; background: var(--card); border-radius: 14px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 16px 6px; }
 .about-stats div { text-align: center; }
 .about-stats div + div { border-left: 1px solid var(--line); }
